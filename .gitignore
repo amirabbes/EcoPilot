@@ -17,4 +17,4 @@ data/catalog.pkl
 data/analyzer.pkl
 
 # Vidéo de démo à côté de la présentation (trop lourde pour le dépôt, lien Drive dans le README)
-presentation/*.mp4
+frontend/public/presentation/*.mp4

@@ -15,8 +15,22 @@ Lien Google Drive : https://drive.google.com/file/d/1Hq71sPhBtdc5gzZ6pdRAC_GzWbD
 Parcours complet : requête en derja (LLM), image + question avec question proposée automatiquement (VLM), comparaison
 des modèles, choix de la région cloud, projection annuelle pour une organisation, puis bilan et plan d'action.
 
-**Sommaire** · [Le problème](#le-problème) · [La solution](#la-solution) · [Résultats](#résultats) ·
-[Lancer EcoPilot](#lancer-ecopilot-guide-pour-le-jury) · [Déploiement](#déploiement) · [Structure](#structure) ·
+## Présentation (jury)
+
+**▶ [Ouvrir la présentation](https://ecopilot-39g7.onrender.com/presentation/EcoPilot_Presentation.html)** :
+présentation HTML animée de 7 minutes (contexte, problématique, utilisateurs cibles, solution, architecture, démo,
+limites, conclusion), avec un QR code vers l'application sur la dernière slide.
+
+Touches : → ou Espace pour avancer, ← pour revenir, F pour le plein écran, N pour les notes de l'orateur, V pour
+lancer ou mettre en pause la vidéo de démo.
+
+Le fichier est dans [frontend/public/presentation/](frontend/public/presentation/EcoPilot_Presentation.html). Pour
+l'ouvrir hors ligne avec la vidéo intégrée, placez `EcoPilot_demo.mp4` (lien Google Drive ci-dessus) dans le même
+dossier, puis ouvrez le fichier HTML dans un navigateur. Sans ce fichier vidéo, la slide de démo propose le lien
+Google Drive.
+
+**Sommaire** · [Présentation](#présentation-jury) · [Le problème](#le-problème) · [La solution](#la-solution) · [Résultats](#résultats) ·
+[Lancer EcoPilot](#lancer-ecopilot-guide) · [Déploiement](#déploiement) · [Structure](#structure) ·
 [Limites](#limites) · [Références](#références)
 
 ## Le problème
@@ -327,6 +341,7 @@ frontend/src/pages/        Les pages : Home, Assistant (étape 1), Models, Netwo
 frontend/src/components/   Composants (graphiques, graphe réseau, vision, navigation, aide)
 frontend/src/autoPrompt.ts Questions proposées selon l'image (FR / EN / AR / derja)
 frontend/public/samples/   5 images de test de la partie VLM
+frontend/public/presentation/  Présentation HTML pour le jury (servie par le site à /presentation/)
 dataset/                   Dataset MindShift 3.0, régions cloud, intensité carbone par région
 data/prompts_labeled.csv   Requêtes étiquetées (8 tâches × 4 langues) pour entraîner le classifieur
 scripts/evaluate.py        Gains, ablation, NLP, bout en bout, choix du seuil → results/
