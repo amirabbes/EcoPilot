@@ -10,9 +10,7 @@ environ une minute si le site était en veille).
 
 ## Démo vidéo (3 min)
 
-▶️ **[Voir la vidéo de démo sur Google Drive](LIEN_GOOGLE_DRIVE)**
-
-[![Démo EcoPilot : parcours complet en 5 étapes](doc/img/demo-apercu.jpg)](LIEN_GOOGLE_DRIVE)
+Lien Google Drive : 
 
 Parcours complet : requête en derja (LLM), image + question avec question proposée automatiquement (VLM), comparaison
 des modèles, choix de la région cloud, projection annuelle pour une organisation, puis bilan et plan d'action.
