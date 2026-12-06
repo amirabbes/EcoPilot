@@ -17,13 +17,6 @@ des modèles, choix de la région cloud, projection annuelle pour une organisati
 
 ## Présentation (jury)
 
-**▶ [Ouvrir la présentation](https://ecopilot-39g7.onrender.com/presentation/EcoPilot_Presentation.html)** :
-présentation HTML animée de 7 minutes (contexte, problématique, utilisateurs cibles, solution, architecture, démo,
-limites, conclusion), avec un QR code vers l'application sur la dernière slide.
-
-Touches : → ou Espace pour avancer, ← pour revenir, F pour le plein écran, N pour les notes de l'orateur, V pour
-lancer ou mettre en pause la vidéo de démo.
-
 Le fichier est dans [frontend/public/presentation/](frontend/public/presentation/EcoPilot_Presentation.html). Pour
 l'ouvrir hors ligne avec la vidéo intégrée, placez `EcoPilot_demo.mp4` (lien Google Drive ci-dessus) dans le même
 dossier, puis ouvrez le fichier HTML dans un navigateur. Sans ce fichier vidéo, la slide de démo propose le lien
