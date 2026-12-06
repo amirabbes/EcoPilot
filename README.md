@@ -125,7 +125,17 @@ En développement, lancez le backend sur le port 8000, puis `npm run dev` dans `
 sur http://localhost:5173 avec rechargement à chaud. La documentation interactive de l'API est sur
 http://localhost:8000/docs.
 
-L'ancien prototype Streamlit (`streamlit run app.py`) reste disponible pour l'analyse.
+L'ancien prototype Streamlit reste disponible pour l'analyse :
+`pip install -r requirements-streamlit.txt`, puis `streamlit run app.py`.
+
+| Fichier | Contenu | Usage |
+|---|---|---|
+| `requirements-deploy.txt` | Exécution seule : pandas, numpy, scikit-learn, Pillow, FastAPI, Uvicorn, SQLAlchemy | Image Docker / serveur |
+| `requirements.txt` | Exécution + évaluation (`tabulate`) + tests (`pytest`, `httpx`) | Installation complète |
+| `requirements-streamlit.txt` | Streamlit et Plotly | Prototype facultatif |
+
+Les versions sont encadrées (`>=` version testée, `<` version majeure suivante) : les 41 tests passent avec les
+versions installées par défaut sous Windows et sous Linux (Docker).
 
 ## Déploiement
 

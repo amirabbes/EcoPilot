@@ -1,8 +1,15 @@
-# Dépendances minimales pour le déploiement (sans tests ni prototype Streamlit)
-pandas>=2.2
-numpy>=1.26
-pillow>=10
-scikit-learn>=1.4
-fastapi>=0.120
-uvicorn[standard]>=0.32
-sqlalchemy>=2.0
+# EcoPilot · dépendances d'exécution (API FastAPI + interface servie)
+# Utilisé par le Dockerfile. Python 3.11 ou plus récent.
+# Versions encadrées autour de celles testées (entre parenthèses).
+
+# Données et calcul
+pandas>=3.1,<4            # (3.1.2)
+numpy>=2.4,<3             # (2.4.6)
+scikit-learn>=1.9,<2      # (1.9.1) classifieur de requêtes
+pillow>=12,<13            # (12.2.0) analyse des images jointes
+
+# API et base de données
+fastapi>=0.165,<1         # (0.165.2)
+pydantic>=2.9,<3          # (2.9.2) validation des requêtes
+uvicorn[standard]>=0.55,<1  # (0.55.0) serveur
+sqlalchemy>=2.0.36,<3     # (2.0.36) historique SQLite

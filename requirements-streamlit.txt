@@ -1,0 +1,6 @@
+# EcoPilot · ancien prototype d'analyse Streamlit (facultatif)
+#   pip install -r requirements.txt -r requirements-streamlit.txt
+#   streamlit run app.py
+
+streamlit>=1.68,<2        # (1.68.0)
+plotly>=7,<8              # (7.2.0)
