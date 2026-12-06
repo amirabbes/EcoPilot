@@ -19,6 +19,9 @@ COPY dataset/ dataset/
 COPY data/prompts_labeled.csv data/
 COPY results/ results/
 COPY --from=front /app/frontend/dist frontend/dist
+COPY scripts/__init__.py scripts/warm_cache.py scripts/
+# Précalcul du catalogue et du classifieur + bytecode : démarrage rapide même avec peu de processeur.
+RUN python -m scripts.warm_cache && python -m compileall -q core backend
 # Render, Railway et Hugging Face fournissent la variable PORT (7860 par défaut sur Hugging Face).
 ENV PORT=7860
 EXPOSE 7860

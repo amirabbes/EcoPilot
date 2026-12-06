@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
-  Brain, ChevronDown, Droplets, Factory, FileScan, ImageDown, Images, Lightbulb, MapPin, MessageSquareText, Plus, ScanEye, Send, Sparkles,
-  ThumbsDown, ThumbsUp, Timer, Trophy, Zap,
+  Brain, ChevronDown, Droplets, Factory, FileScan, ImageDown, Lightbulb, MapPin, MessageSquareText, Plus, ScanEye, Send, Sparkles,
+  RefreshCw, ThumbsDown, ThumbsUp, Timer, Trophy, Zap,
 } from "lucide-react";
 import { api, type LangKey, type LengthKey, type ModelRow, type NetworkResult, type RouteResponse, type TaskKey } from "../api";
 import { useApp } from "../context";
@@ -13,6 +13,7 @@ import ModelTable from "../components/ModelTable";
 import { Badge, Callout, Card, CountUp, Empty, InfoTip, Meter, Select, Spinner } from "../components/ui";
 import { AttachButton, AttachmentChip, useAttachment, VisionCard } from "../components/Vision";
 import { NextStep, PageBanner } from "../components/Journey";
+import { autoPrompt, HINT_LABELS, imageHint, QLANGS, type QLang } from "../autoPrompt";
 
 const EXAMPLES: { flag: string; label: string; text: string }[] = [
   { flag: "EN", label: "Code", text: "Write a Python function that removes duplicates from a list while keeping the order" },
@@ -53,8 +54,26 @@ function SavingTile({ kind, icon, label, unit, refValue, value, saving }: {
 export default function Assistant() {
   const { meta, prefs, toast, setJourney } = useApp();
   const [params, setParams] = useSearchParams();
-  const [prompt, setPrompt] = useState("");
-  const { att, busy: imgBusy, attach, clear: clearImage } = useAttachment();
+  const [prompt, setPrompt] = useState("");       // côté gauche : texte seul (LLM)
+  const [imgPrompt, setImgPrompt] = useState(""); // côté droit : question sur l'image (VLM)
+  // Côté choisi : l'autre est flouté (un clic dessus le réactive).
+  const [side, setSide] = useState<"text" | "image" | null>(null);
+  const { att, busy: imgBusy, attach, clear } = useAttachment();
+
+  // Question proposée automatiquement pour l'image jointe (modifiable avant l'envoi).
+  const [qLang, setQLang] = useState<QLang>("fr");
+  const [variant, setVariant] = useState(0);
+  const [autoQ, setAutoQ] = useState(true);   // le champ contient une suggestion (ou est vide)
+  const skipAuto = useRef(false);              // image d'exemple : on garde sa question
+  const hint = att?.info && !att.error ? imageHint(att.file.name, att.info.kind) : null;
+  useEffect(() => {
+    if (!hint) return;
+    if (skipAuto.current) { skipAuto.current = false; return; }
+    if (autoQ) setImgPrompt(autoPrompt(hint, qLang, variant));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hint, att?.file, qLang, variant]);
+  useEffect(() => { if (att) setSide("image"); }, [att?.file]); // eslint-disable-line react-hooks/exhaustive-deps
+  const clearImage = () => { clear(); if (autoQ) setImgPrompt(""); setVariant(0); };
   const [dragging, setDragging] = useState(false);
   const [sampleBusy, setSampleBusy] = useState<string | null>(null);
   const imageReady = !!att?.info && !att.error;
@@ -87,14 +106,18 @@ export default function Assistant() {
   }, [query, prefs, overrides]);
 
   const launch = (text: string, hasImage: boolean) => {
+    setSide(hasImage ? "image" : "text");
     setOverrides({});
     setRated(null);
     setQuery((q) => ({ prompt: text, hasImage, nonce: (q?.nonce ?? 0) + 1 }));
   };
   const submit = (text = prompt) => {
-    if (!text.trim() && imageReady) text = "Décris cette image en détail.";
     if (!text.trim()) return;
-    launch(text, imageReady);
+    launch(text, false);
+  };
+  const submitImage = () => {
+    if (!imageReady) return;
+    launch(imgPrompt.trim() || "Décris cette image en détail.", true);
   };
 
   /** Charge une image d'exemple, remplit la question associée et lance l'analyse. */
@@ -102,8 +125,10 @@ export default function Assistant() {
     setSampleBusy(s.file);
     try {
       const blob = await (await fetch(`/samples/${s.file}`)).blob();
+      skipAuto.current = true;
+      setAutoQ(true);
       const ok = await attach(new File([blob], s.file, { type: blob.type || (s.file.endsWith(".png") ? "image/png" : "image/jpeg") }));
-      setPrompt(s.question);
+      setImgPrompt(s.question);
       if (ok) launch(s.question, true);
     } catch {
       toast("Image d'exemple introuvable : lancez « npm run build » ou « python -m scripts.make_samples ».");
@@ -129,6 +154,15 @@ export default function Assistant() {
     setRated(useful);
     toast(useful ? "Merci ! Avis enregistré." : "Merci ! Corrigez la tâche ci-dessous si besoin.");
   };
+
+  // Nouvelle requête : on descend jusqu'au résultat (pas lors d'une simple correction des réglages).
+  const resultRef = useRef<HTMLDivElement>(null);
+  const shownNonce = useRef(0);
+  useEffect(() => {
+    if (!data || !query || shownNonce.current === query.nonce) return;
+    shownNonce.current = query.nonce;
+    requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, [data, query]);
 
   const r = data?.result;
   const a = data?.analysis;
@@ -174,59 +208,98 @@ export default function Assistant() {
   return (
     <div className="page">
       <PageBanner step={1} title="Quel modèle d'IA pour ma requête ?">
-        Texte, image, ou les deux : EcoPilot choisit le modèle le plus sobre qui garde la qualité.
+        Texte seul (LLM) ou image + question (VLM) : EcoPilot choisit le modèle le plus sobre qui garde la qualité.
       </PageBanner>
-      <section className={`card composer-card ${dragging ? "dragging" : ""}`}
-        onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); setDragging(true); } }}
-        onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragging(false); }}
-        onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files[0]; if (f) attach(f); }}>
-        {dragging && <div className="drop-overlay"><ImageDown size={30} aria-hidden /><b>Déposez votre image ici</b></div>}
-        <div className="composer">
+      <div className="mode-split">
+        {/* ---------------- gauche : texte seul (LLM) */}
+        <section className={`card mode-card mode-text ${side === "text" ? "is-active" : side === "image" ? "is-dimmed" : ""}`}
+          data-switch="Passer au texte seul (LLM)"
+          onPointerDownCapture={() => setSide("text")} onFocusCapture={() => setSide("text")}>
+          <header className="mode-head">
+            <span className="mode-icon"><MessageSquareText size={20} aria-hidden /></span>
+            <div><span className="mode-kicker">LLM</span><h2>Texte seul</h2></div>
+          </header>
           <textarea
-            className="textarea" value={prompt} dir="auto"
-            placeholder="Votre requête… (joignez, glissez ou collez une image pour poser une question dessus)"
-            aria-label="Votre requête"
+            className="textarea" value={prompt} dir="auto" rows={5}
+            placeholder="Écrivez votre requête…"
+            aria-label="Requête texte"
             onChange={(e) => setPrompt(e.target.value)}
-            onPaste={(e) => { const f = [...e.clipboardData.files].find((x) => x.type.startsWith("image/")); if (f) { e.preventDefault(); attach(f); } }}
             onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submit(); }}
           />
-          {att && <AttachmentChip att={att} busy={imgBusy} onRemove={clearImage} />}
-          <div className="composer-foot">
-            <div className="row">
-              {EXAMPLES.map((ex) => (
-                <button key={ex.text} className="chip" onClick={() => { setPrompt(ex.text); submit(ex.text); }}>
-                  <span className="lang-tag">{ex.flag}</span>{ex.label}
-                </button>
+          <div className="row mode-examples">
+            {EXAMPLES.map((ex) => (
+              <button key={ex.text} className="chip" onClick={() => { setPrompt(ex.text); submit(ex.text); }}>
+                <span className="lang-tag">{ex.flag}</span>{ex.label}
+              </button>
+            ))}
+          </div>
+          <button className="btn btn-primary btn-lg mode-go" onClick={() => submit()} disabled={!prompt.trim() || loading} title="Ctrl + Entrée">
+            {loading && query && !query.hasImage ? <Spinner /> : <Send size={17} aria-hidden />} Recommander un LLM
+          </button>
+        </section>
+
+        {/* ---------------- droite : image + question (VLM) */}
+        <section className={`card mode-card mode-image composer-card ${dragging ? "dragging" : ""} ${side === "image" ? "is-active" : side === "text" ? "is-dimmed" : ""}`}
+          data-switch="Passer à image + question (VLM)"
+          onPointerDownCapture={() => setSide("image")} onFocusCapture={() => setSide("image")}
+          onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); setDragging(true); } }}
+          onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragging(false); }}
+          onDrop={(e) => { e.preventDefault(); setDragging(false); setSide("image"); const f = e.dataTransfer.files[0]; if (f) attach(f); }}>
+          {dragging && <div className="drop-overlay"><ImageDown size={30} aria-hidden /><b>Déposez votre image ici</b></div>}
+          <header className="mode-head">
+            <span className="mode-icon"><ScanEye size={20} aria-hidden /></span>
+            <div><span className="mode-kicker">VLM</span><h2>Image + question</h2></div>
+            <InfoTip text="L'image dit SUR QUOI travailler, la question dit QUOI faire : le modèle choisi doit être bon sur les deux." />
+          </header>
+          {att ? <AttachmentChip att={att} busy={imgBusy} onRemove={clearImage} /> : (
+            <label className="drop-zone">
+              <ImageDown size={22} aria-hidden />
+              <span><b>Glissez, collez ou choisissez une image</b></span>
+              <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) attach(f); e.target.value = ""; }} />
+            </label>
+          )}
+          <div className="q-tools">
+            <div className="q-langs" role="group" aria-label="Langue de la question proposée">
+              {QLANGS.map((l) => (
+                <button key={l.key} type="button" className={`q-lang ${qLang === l.key ? "on" : ""}`} title={l.title} aria-pressed={qLang === l.key}
+                  onClick={() => { setQLang(l.key); setAutoQ(true); }}>{l.label}</button>
               ))}
             </div>
-            <div className="row">
-              <AttachButton onFile={attach} />
-              <button className="btn btn-primary btn-lg" onClick={() => submit()} disabled={(!prompt.trim() && !imageReady) || loading || imgBusy}
-                title="Ctrl + Entrée">
-                {loading ? <Spinner /> : <Send size={17} aria-hidden />} Recommander
+            {hint && (autoQ ? (
+              <span className="q-auto"><Sparkles size={13} aria-hidden /> Question proposée pour {HINT_LABELS[hint]} · modifiable</span>
+            ) : <span className="q-auto is-edited">Question modifiée par vous</span>)}
+            {hint && (
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setAutoQ(true); setVariant((v) => v + 1); }} title="Proposer une autre question">
+                <RefreshCw size={13} aria-hidden /> Autre idée
               </button>
-            </div>
+            )}
           </div>
-        </div>
-      </section>
-
-      <section className="samples-block">
-        <h2 className="section-title"><Images size={17} aria-hidden /> Tester avec une image
-          <InfoTip text="Chaque exemple joint une image et une question. L'image dit SUR QUOI travailler, la question dit QUOI faire : le modèle choisi doit être bon sur les deux." /></h2>
-        <div className="samples">
-          {SAMPLES.map((s) => (
-            <button key={s.file} type="button" className={`sample ${att?.file.name === s.file ? "on" : ""}`} onClick={() => trySample(s)} disabled={!!sampleBusy}>
-              <span className="sample-img"><img src={`/samples/${s.file}`} alt="" loading="lazy" />
-                {sampleBusy === s.file && <span className="sample-busy"><Spinner size={18} /></span>}</span>
-              <span className="sample-body">
-                <span className="sample-tag">{s.tag}</span>
-                <b>{s.label}</b>
-                <span className="sample-q" dir="auto">« {s.question} »</span>
-              </span>
+          <textarea
+            className={`textarea ${hint && autoQ ? "is-auto" : ""}`} value={imgPrompt} dir="auto" rows={2}
+            placeholder={att ? "Votre question sur cette image…" : "Joignez une image : une question adaptée sera proposée ici"}
+            aria-label="Question sur l'image"
+            onChange={(e) => { setImgPrompt(e.target.value); setAutoQ(e.target.value.trim() === ""); }}
+            onPaste={(e) => { const f = [...e.clipboardData.files].find((x) => x.type.startsWith("image/")); if (f) { e.preventDefault(); attach(f); } }}
+            onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submitImage(); }}
+          />
+          <div className="mini-samples" role="group" aria-label="Images d'exemple">
+            {SAMPLES.map((s) => (
+              <button key={s.file} type="button" className={`mini-sample ${att?.file.name === s.file ? "on" : ""}`} onClick={() => trySample(s)}
+                disabled={!!sampleBusy} title={`${s.label} · « ${s.question} »`} aria-label={`Exemple : ${s.label}`}>
+                <img src={`/samples/${s.file}`} alt="" loading="lazy" />
+                {sampleBusy === s.file && <span className="sample-busy"><Spinner size={14} /></span>}
+                <span className="mini-tag">{s.tag}</span>
+              </button>
+            ))}
+          </div>
+          <div className="row" style={{ justifyContent: "space-between" }}>
+            <AttachButton onFile={attach} />
+            <button className="btn btn-primary btn-lg mode-go" onClick={submitImage} disabled={!imageReady || loading || imgBusy} title="Ctrl + Entrée">
+              {loading && query?.hasImage ? <Spinner /> : <Send size={17} aria-hidden />} Recommander un VLM
             </button>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
 
       <PreferencesBar />
 
@@ -241,6 +314,11 @@ export default function Assistant() {
 
       {a && r && (
         <div className="stack fade-in" style={{ gap: 20, opacity: loading ? 0.6 : 1, transition: "opacity .2s" }}>
+          <div ref={resultRef} className={`result-mode ${query?.hasImage ? "is-image" : "is-text"}`}>
+            {query?.hasImage ? <ScanEye size={16} aria-hidden /> : <MessageSquareText size={16} aria-hidden />}
+            <b>{query?.hasImage ? "Résultat · Image + question (VLM)" : "Résultat · Texte seul (LLM)"}</b>
+            <span className="result-q" dir="auto">« {query?.prompt} »</span>
+          </div>
           {/* ---------------- recommandation */}
           {ch ? (
             <section className="card hero">
@@ -322,7 +400,7 @@ export default function Assistant() {
             </section>
           )}
 
-          {query?.hasImage && att?.info && <VisionCard att={att} model={ch?.model ?? null} />}
+          {query?.hasImage && att?.info && <VisionCard att={att} model={ch?.model ?? null} prompt={query.prompt} textTask={a.text_task} textTaskLabel={a.text_task_label} />}
 
           {ch && net?.best && (
             <div className="net-teaser s3">

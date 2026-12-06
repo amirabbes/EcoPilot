@@ -5,6 +5,8 @@ Production    : cd frontend && npm run build, puis uvicorn backend.main:app --po
 """
 from __future__ import annotations
 
+import pickle
+
 import math
 import threading
 from contextlib import asynccontextmanager
@@ -55,11 +57,25 @@ def train_analyzer(extra: pd.DataFrame | None = None) -> PromptAnalyzer:
     return PromptAnalyzer("logreg").fit(df)
 
 
+ANALYZER_CACHE = config.ROOT / "data" / "analyzer.pkl"
+
+
+def load_or_train_analyzer() -> PromptAnalyzer:
+    """Recharge le classifieur préentraîné (scripts/warm_cache.py) s'il est à jour, sinon l'entraîne."""
+    if ANALYZER_CACHE.exists() and ANALYZER_CACHE.stat().st_mtime >= config.PROMPTS_PATH.stat().st_mtime:
+        try:
+            with open(ANALYZER_CACHE, "rb") as f:
+                return pickle.load(f)
+        except Exception:  # cache illisible (autre version de scikit-learn) : on réentraîne
+            pass
+    return train_analyzer()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
     load_catalog()
-    State.analyzer = train_analyzer()
+    State.analyzer = load_or_train_analyzer()
     yield
 
 

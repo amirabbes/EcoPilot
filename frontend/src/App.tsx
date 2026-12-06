@@ -70,7 +70,7 @@ function ResourcesMenu() {
 }
 
 function Shell() {
-  const { meta, metaError, mode, setMode, accent, setAccent, setHelpOpen, journey } = useApp();
+  const { metaError, mode, setMode, accent, setAccent, setHelpOpen, journey } = useApp();
   const { pathname } = useLocation();
   return (
     <div className="shell">
@@ -141,9 +141,6 @@ function Shell() {
             </Routes>
           </div>
         </Suspense>
-        <footer className="site-foot">
-          {meta ? <>{meta.n_models} modèles · données du {new Date(meta.snapshot).toLocaleDateString("fr-FR")}</> : "…"} · MindShift 3.0 · GDSC ENET'Com
-        </footer>
       </main>
       <HelpDrawer />
     </div>

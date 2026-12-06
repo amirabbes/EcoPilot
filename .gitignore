@@ -13,3 +13,5 @@ frontend/dist/
 data/ecopilot.db
 *.db-journal
 *.tsbuildinfo
+data/catalog.pkl
+data/analyzer.pkl

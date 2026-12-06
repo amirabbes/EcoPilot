@@ -89,8 +89,30 @@ export function AttachmentChip({ att, busy, onRemove }: { att: Attachment; busy:
   );
 }
 
-/** Explication pédagogique : comment un VLM transforme l'image en tokens. */
-export function VisionCard({ att, model }: { att: Attachment; model: string | null }) {
+/** Estimation grossière des tokens de texte : ~4 caractères par token (latin), ~2,5 en écriture arabe. */
+export function textTokens(prompt: string): number {
+  const arabic = (prompt.match(/[؀-ۿ]/g) ?? []).length;
+  return Math.max(1, Math.round(arabic / 2.5 + (prompt.length - arabic) / 4));
+}
+
+/** L'image et la question vont-elles ensemble ? Règles simples sur la nature de l'image et la tâche de la question. */
+function coherence(kind: ImageInfo["kind"], task: string | null | undefined, label: string | null | undefined): { ok: boolean; text: string } {
+  const t = task ?? "vision";
+  if (kind === "photo" && (t === "code" || t === "math"))
+    return { ok: false, text: `La question demande des ${label?.toLowerCase() ?? t}, mais l'image ressemble à une photo : vérifiez qu'elle correspond bien à la question.` };
+  if (kind === "document") return { ok: true, text: t === "math"
+    ? "Document + calcul : le VLM lit l'énoncé dans l'image, puis raisonne pour répondre."
+    : "Document + question : le VLM lit le texte de l'image (OCR intégré) et en extrait la réponse." };
+  if (kind === "graphic") return { ok: true, text: t === "code"
+    ? "Graphique + code : le VLM lit les valeurs et la forme du graphique, puis écrit le code qui le reproduit."
+    : "Graphique ou capture : le VLM lit les textes, valeurs et formes, puis répond à la question." };
+  return { ok: true, text: "Photo + question : le VLM repère les objets, textes et scènes de l'image, puis répond à la question." };
+}
+
+/** Explication pédagogique : comment un VLM lit l'image AVEC la question. */
+export function VisionCard({ att, model, prompt, textTask, textTaskLabel }: {
+  att: Attachment; model: string | null; prompt: string; textTask?: string | null; textTaskLabel?: string | null;
+}) {
   const info = att.info!;
   const initial = familyOf(model);
   const [key, setKey] = useState<VisionFamily["key"]>(initial);
@@ -100,10 +122,13 @@ export function VisionCard({ att, model }: { att: Attachment; model: string | nu
   const [cols, rows] = fam.grid;
   const saving = fam.tokens > 0 ? 1 - fam.tokens_light / fam.tokens : 0;
   const dense = cols * rows > 120;
+  const qTokens = textTokens(prompt);
+  const total = fam.tokens + qTokens;
+  const coh = coherence(info.kind, textTask, textTaskLabel);
 
   return (
-    <Card title={<><ScanEye size={17} aria-hidden /> Comment le modèle lit votre image</>}
-      subtitle="Un VLM redimensionne l'image, la découpe en morceaux et transforme chacun en « tokens visuels », lus avec votre question.">
+    <Card title={<><ScanEye size={17} aria-hidden /> Comment le VLM lit votre image et votre question</>}
+      subtitle="Un VLM redimensionne l'image, la découpe en morceaux et transforme chacun en « tokens visuels ». Ils sont placés avant les tokens de votre question : le modèle lit les deux d'un seul bloc.">
       <div className="stack">
         <Segmented<VisionFamily["key"]> label="Famille de modèle" value={key} onChange={setKey}
           options={info.families.map((f) => ({ value: f.key, label: <>{f.label.split(" (")[0]}{f.key === initial && " ★"}</>, title: f.label }))} />
@@ -125,9 +150,25 @@ export function VisionCard({ att, model }: { att: Attachment; model: string | nu
               <span className="small muted">{fam.method}</span></div></li>
             <li><span className="vs-n">3</span><div><b>Encodeur de vision</b>
               <span className="small muted"><b className="tabular v-brand">{num(fam.tokens)}</b> tokens visuels</span></div></li>
-            <li><span className="vs-n">4</span><div><b>Lecture avec le texte</b>
-              <span className="small muted">Image + question lues ensemble</span></div></li>
+            <li><span className="vs-n">4</span><div><b>Votre question</b>
+              <span className="small muted" dir="auto">« {prompt} » → <b className="tabular v-q">≈ {num(qTokens)}</b> tokens de texte</span></div></li>
+            <li><span className="vs-n">5</span><div><b>Lecture conjointe</b>
+              <span className="small muted"><b className="tabular">{num(total)}</b> tokens lus ensemble : la question dit quoi chercher dans l'image</span></div></li>
           </ol>
+        </div>
+
+        <div className="seq">
+          <b className="row" style={{ gap: 6 }}>Ce que lit le modèle, dans l'ordre
+            <InfoTip text="Nombre de tokens de texte estimé à environ 4 caractères par token (2,5 pour l'arabe)." /></b>
+          <div className="seq-bar" aria-hidden>
+            <span className="seq-img" style={{ flexGrow: fam.tokens }}><ScanEye size={13} /> {num(fam.tokens)} image</span>
+            <span className="seq-txt" style={{ flexGrow: Math.max(qTokens, total * 0.12) }}>{num(qTokens)} question</span>
+          </div>
+          <div className="seq-legend small">
+            <span><i className="dot-img" /> Image : <b>sur quoi</b> travailler</span>
+            <span><i className="dot-txt" /> Question : <b>quoi</b> faire{textTaskLabel && textTask !== "vision" ? <> ({textTaskLabel.toLowerCase()})</> : null}</span>
+          </div>
+          <Callout tone={coh.ok ? "info" : "warning"}>{coh.text}</Callout>
         </div>
 
         <div className="stack-sm">

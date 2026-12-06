@@ -12,3 +12,5 @@ data/ecopilot.db
 doc
 tests
 app.py
+data/catalog.pkl
+data/analyzer.pkl

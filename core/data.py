@@ -75,12 +75,27 @@ def load_clean(path: str | None = None) -> pd.DataFrame:
     return pd.concat([ids, pd.DataFrame(numeric)], axis=1)
 
 
+CATALOG_CACHE = config.ROOT / "data" / "catalog.pkl"
+
+
+def _cache_fresh() -> bool:
+    return CATALOG_CACHE.exists() and CATALOG_CACHE.stat().st_mtime >= config.DATASET_PATH.stat().st_mtime
+
+
 @lru_cache(maxsize=1)
 def load_catalog(path: str | None = None) -> pd.DataFrame:
     """Catalogue des candidats : dernier instantané, une ligne par (modèle, longueur).
 
     Les lignes sans latence/débit ou sans impact sont écartées (on ne peut pas les évaluer).
+    Un cache (data/catalog.pkl, créé par `python -m core.data --cache`) évite de relire les 75 Mo du dataset
+    au démarrage : indispensable sur un petit serveur.
     """
+    if path is None and _cache_fresh():
+        return pd.read_pickle(CATALOG_CACHE)
+    return build_catalog(path)
+
+
+def build_catalog(path: str | None = None) -> pd.DataFrame:
     df = load_clean(path) if path else load_clean()
     last = df[df["SnapshotDate"] == df["SnapshotDate"].max()].copy()
     last = last[last["length"].isin(config.LENGTHS)]
@@ -95,7 +110,8 @@ def load_catalog(path: str | None = None) -> pd.DataFrame:
 
 
 def snapshot_date() -> pd.Timestamp:
-    return load_clean()["SnapshotDate"].max()
+    # Le catalogue ne garde que le dernier instantané : même date, sans relire tout le dataset.
+    return load_catalog()["SnapshotDate"].max()
 
 
 def benchmark_coverage(catalog: pd.DataFrame) -> pd.Series:
@@ -106,6 +122,12 @@ def benchmark_coverage(catalog: pd.DataFrame) -> pd.Series:
 
 
 if __name__ == "__main__":
+    import sys
+    if "--cache" in sys.argv:
+        cat = build_catalog()
+        cat.to_pickle(CATALOG_CACHE)
+        print(f"Cache écrit : {CATALOG_CACHE} ({len(cat)} lignes)")
+        sys.exit(0)
     cat = load_catalog()
     print(f"Instantané : {snapshot_date().date()} | {cat['Model'].nunique()} modèles | {len(cat)} lignes")
     print(benchmark_coverage(cat).to_string())
