@@ -1,4 +1,4 @@
-# 🌱 EcoPilot — l'IA juste nécessaire
+# 🌱 EcoPilot 
 
 **MindShift 3.0 · GDSC ENET'Com · 05-06 décembre 2026**
 
