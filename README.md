@@ -123,7 +123,7 @@ Battre B montre que le gain ne vient pas seulement d'un mauvais choix par défau
 
 Le détail est dans [results/summary.md](results/summary.md).
 
-## Lancer EcoPilot (guide pour le jury)
+## Lancer EcoPilot (guide)
 
 Trois façons de tester, de la plus rapide à la plus complète. Toutes les commandes se lancent **depuis le dossier du
 projet** (celui qui contient ce README).
