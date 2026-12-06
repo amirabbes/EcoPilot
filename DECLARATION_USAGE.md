@@ -22,7 +22,7 @@ Aucune autre donnée de mesure n'a été ajoutée au dataset.
 | Référence | Ce qui en est repris |
 |---|---|
 | Jegham, N. et al. (2025). *How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference.* arXiv:2505.09598. Méthodologie source du dataset. | Formules d'énergie, de CO₂ et d'eau par requête (équations 1, 2, 4 et 5) ; tailles de requêtes (100/300, 1 000/1 000, 10 000/1 500 tokens) ; facteur d'équivalence foyer (377 685 MWh / 35 000 foyers) ; étude de cas GPT-5 et paradoxe de Jevons (argumentation) ; limites (Scope 3, GPU inactifs, batch de 8). |
-| Hoxha et al. (2025), article fourni à l'équipe (référence complète à compléter : titre, revue ou arXiv). | Consigne de concision avec un facteur α = 0,75 sur les tokens de sortie ; mélange de longueurs 70 % courtes / 25 % moyennes / 5 % longues ; contrainte de latence au P95 ; lecture dans le plan carbone–eau. |
+| Hoxha, Thanasi-Boçe et Khalifa (2025). *A Deployment-Aware Framework for Carbon- and Water-Efficient LLM Serving.* Sustainability, 17(23), 10473. https://doi.org/10.3390/su172310473 | Consigne de concision avec un facteur α = 0,75 sur les tokens de sortie ; mélange de longueurs 70 % courtes / 25 % moyennes / 5 % longues ; contrainte de latence au P95 ; lecture dans le plan carbone–eau. |
 
 ## 4. Paramètres et facteurs externes
 
