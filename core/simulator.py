@@ -8,6 +8,44 @@ from .router import route
 from .topology import ORIGINS, expand_paths
 
 
+# Résultat par requête d'une cellule (tâche, longueur) : ne dépend ni du volume ni des parts du mélange.
+# Mis en cache : changer le volume ou la répartition ne relance pas le routage (≈ 12 s sur un petit serveur).
+_CELLS: dict[tuple, dict | None] = {}
+_CELLS_MAX = 512
+
+
+def _cell(catalog: pd.DataFrame, task: str, length: str, lang: str, origin: str, zone: str, prefs: dict) -> dict | None:
+    key = (id(catalog), task, length, lang, origin, zone, tuple(sorted(prefs.items())))
+    if key in _CELLS:
+        return _CELLS[key]
+    try:
+        r = route(catalog, task, length=length, lang=lang, **prefs)
+    except ValueError:
+        r = None
+    cell = None
+    if r is not None and r.choice is not None:
+        # Choix de la région (routage réseau) : meilleur chemin admissible, sinon on garde le modèle seul.
+        paths = expand_paths(r, origin, zone, prefs.get("latency_budget_s", config.DEFAULT_LATENCY_BUDGET_S),
+                             config.PRIORITIES[prefs.get("priority", "Équilibrée")])
+        ok = paths[paths["feasible"]] if not paths.empty else paths
+        net = ok.iloc[0] if not ok.empty else None
+        c = r.choice
+        cell = {
+            "model": c["Model"], "host": c["Host"],
+            "net_model": c["Model"] if net is None else net["model"],
+            "net_region": "" if net is None or not net["choosable"] else f"{net['city']} ({net['provider']} {net['region']})",
+            "E": float(c["E"]), "C": float(c["C"]), "W": float(c["W"]),
+            "E_ref": float(r.ref_a["E"]), "C_ref": float(r.ref_a["C"]), "W_ref": float(r.ref_a["W"]),
+            "E_net": float(c["E"] if net is None else net["E"]),
+            "C_net": float(c["C"] if net is None else net["C"]),
+            "W_net": float(c["W"] if net is None else net["W"]),
+        }
+    if len(_CELLS) >= _CELLS_MAX:
+        _CELLS.clear()
+    _CELLS[key] = cell
+    return cell
+
+
 def simulate(catalog: pd.DataFrame, volume_per_day: float, task_mix: dict, length_mix: dict,
              lang: str = "fr", origin: str = "tunis", zone: str = "all", **prefs) -> dict:
     """task_mix / length_mix : parts (renormalisées). Les tâches « contexte long » sont toujours en réponse longue."""
@@ -22,28 +60,14 @@ def simulate(catalog: pd.DataFrame, volume_per_day: float, task_mix: dict, lengt
     for task, t_share in task_mix.items():
         lengths = {"Long": 1.0} if task == "long_context" else length_mix
         for length, l_share in lengths.items():
-            try:
-                r = route(catalog, task, length=length, lang=lang, **prefs)
-            except ValueError:
-                continue
-            if r.choice is None:
+            cell = _cell(catalog, task, length, lang, origin, zone, prefs)
+            if cell is None:
                 continue
             n = volume_per_day * 365 * t_share * l_share
-            # Choix de la région (routage réseau) : meilleur chemin admissible, sinon on garde le modèle seul.
-            paths = expand_paths(r, origin, zone, prefs.get("latency_budget_s", config.DEFAULT_LATENCY_BUDGET_S),
-                                 config.PRIORITIES[prefs.get("priority", "Équilibrée")])
-            ok = paths[paths["feasible"]] if not paths.empty else paths
-            net = ok.iloc[0] if not ok.empty else None
             rows.append({
-                "net_model": r.choice["Model"] if net is None else net["model"],
-                "net_region": "" if net is None or not net["choosable"] else f"{net['city']} ({net['provider']} {net['region']})",
-                "E_net": n * (r.choice["E"] if net is None else net["E"]),
-                "C_net": n * (r.choice["C"] if net is None else net["C"]),
-                "W_net": n * (r.choice["W"] if net is None else net["W"]),
-                "task": task, "length": length, "model": r.choice["Model"], "host": r.choice["Host"],
-                "requests_year": n,
-                "E_ref": n * r.ref_a["E"], "C_ref": n * r.ref_a["C"], "W_ref": n * r.ref_a["W"],
-                "E": n * r.choice["E"], "C": n * r.choice["C"], "W": n * r.choice["W"],
+                "task": task, "length": length, "model": cell["model"], "host": cell["host"], "requests_year": n,
+                "net_model": cell["net_model"], "net_region": cell["net_region"],
+                **{k: n * cell[k] for k in ("E", "C", "W", "E_ref", "C_ref", "W_ref", "E_net", "C_net", "W_net")},
             })
     d = pd.DataFrame(rows)
     # Wh -> MWh, g -> t, mL -> kL : division par 1e6 dans les trois cas.

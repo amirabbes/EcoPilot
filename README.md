@@ -5,6 +5,18 @@
 EcoPilot recommande, pour chaque requête, **le modèle d'IA le plus sobre qui garantit encore la qualité demandée**. Il
 s'appuie sur le dataset environnemental fourni (61 modèles, énergie, CO₂, eau, latence et benchmarks).
 
+**Application en ligne : https://ecopilot-39g7.onrender.com** (offre gratuite : le premier chargement peut prendre
+environ une minute si le site était en veille).
+
+## Démo vidéo (3 min)
+
+<!-- VIDEO : sur github.com, modifiez ce fichier et glissez doc/EcoPilot_demo_github.mp4 sur la ligne ci-dessous. -->
+
+[![Démo EcoPilot : parcours complet en 5 étapes](doc/img/demo-apercu.jpg)](https://ecopilot-39g7.onrender.com)
+
+Parcours complet : requête en derja (LLM), image + question avec question proposée automatiquement (VLM), comparaison
+des modèles, choix de la région cloud, projection annuelle pour une organisation, puis bilan et plan d'action.
+
 ## Le problème
 
 Les entreprises envoient la plupart de leurs requêtes vers un seul modèle haut de gamme « par défaut », souvent un

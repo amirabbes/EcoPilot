@@ -93,3 +93,18 @@ def test_rules(analyzer):
     a = analyzer.analyze("Write a Python function that removes duplicates from a list")
     assert a.task == "code" and 0 <= a.confidence <= 1
     assert np.isclose(sum(a.probas.values()), 1, atol=0.01)
+
+
+def test_simulate_cache_is_linear_in_volume():
+    """Le cache par cellule ne change rien : doubler le volume double exactement les impacts."""
+    from core.simulator import _CELLS, simulate
+    cat = load_catalog()
+    mix = {"code": 0.5, "general": 0.5}
+    lm = {"Short": 0.7, "Medium": 0.25, "Long": 0.05}
+    _CELLS.clear()
+    a = simulate(cat, 10_000, mix, lm)
+    b = simulate(cat, 20_000, mix, lm)
+    for k in ("energy_mwh", "co2_t", "water_kl"):
+        assert abs(b["baseline"][k] - 2 * a["baseline"][k]) < 1e-9
+        assert abs(b["network"][k] - 2 * a["network"][k]) < 1e-9
+    assert a["gain"] == b["gain"]

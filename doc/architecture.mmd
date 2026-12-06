@@ -60,15 +60,17 @@ flowchart TB
         O3["Frontière de Pareto<br/>qualité vs impact relatif, visualisation des compromis"]
         O4["Décision de routage expliquée<br/>modèle + niveau de raisonnement + mode concis<br/>impacts, économies, alternatives"]
         O5["Routage réseau - comme OSPF<br/>graphe ville -> région cloud -> modèle<br/>CO2 = E x intensité de la région, délai + RTT estimé<br/>plus court chemin sous contraintes + route de secours"]
-        O6["Analyse locale de l'image<br/>tuiles / patchs et tokens visuels<br/>par famille de VLM"]
+        O6["Analyse locale de l'image - sans IA<br/>nature : document / graphique / photo<br/>tuiles / patchs et tokens visuels par famille de VLM<br/>question proposée selon l'image (FR / EN / AR / derja)"]
+        O7["Double contrainte image + question<br/>seuil vision ET seuil de la tâche de la question<br/>si sa confiance >= 40 %"]
         O1 --> O2 --> O4
         O1 --> O3
         O2 --> O5
+        O6 --> O7 --> O1
     end
 
     %% ---------- 6. Évaluation ----------
     subgraph EVAL["6 - Évaluation vs références"]
-        E1["Référence A : toujours GPT-5 high<br/>Référence B : toujours meilleur Intelligence Index"]
+        E1["Référence A : toujours GPT-5 high<br/>Référence B : meilleur score sur le benchmark de la tâche<br/>(à égalité, le plus sobre)"]
         E2["Métriques<br/>% énergie / CO2 / eau économisés,<br/>% qualité benchmark conservée, écart de latence"]
         E3["Ablation par levier<br/>choix du modèle, + niveau de raisonnement, + concision"]
         E4["Classifieur : accuracy, F1 par langue,<br/>temps d'inférence LR vs SVM"]
@@ -134,6 +136,6 @@ flowchart TB
     class U1,U2,U3,U4,U5 input
     class D1,D2,D3,D4,D5,X0 data
     class N1,N2,N3,C1,C2,C3,C4,C5,C6,C7,I1,I2,I3,I4 proc
-    class O1,O2,O3,O4,O5,O6,E1,E2,E3,E4 dec
+    class O1,O2,O3,O4,O5,O6,O7,E1,E2,E3,E4 dec
     class V1,V2,V3,V4,V5,V6 out
     class F1,F2,F3,F4,F5,F6 fut
