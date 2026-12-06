@@ -10,7 +10,7 @@ environ une minute si le site était en veille).
 
 ## Démo vidéo (3 min)
 
-Lien Google Drive : 
+Lien Google Drive : https://drive.google.com/file/d/1Hq71sPhBtdc5gzZ6pdRAC_GzWbDpJxL-/view?usp=sharing
 
 Parcours complet : requête en derja (LLM), image + question avec question proposée automatiquement (VLM), comparaison
 des modèles, choix de la région cloud, projection annuelle pour une organisation, puis bilan et plan d'action.
