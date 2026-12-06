@@ -17,7 +17,9 @@ des modèles, choix de la région cloud, projection annuelle pour une organisati
 
 ## Présentation (jury)
 
-Le fichier est dans [frontend/public/presentation/](frontend/public/presentation/EcoPilot_Presentation.html). Pour
+Lien : http://127.0.0.1:5500/frontend/public/presentation/EcoPilot_Presentation.html#slide-1
+
+Aussi, le fichier est dans [frontend/public/presentation/](frontend/public/presentation/EcoPilot_Presentation.html). Pour
 l'ouvrir hors ligne avec la vidéo intégrée, placez `EcoPilot_demo.mp4` (lien Google Drive ci-dessus) dans le même
 dossier, puis ouvrez le fichier HTML dans un navigateur. Sans ce fichier vidéo, la slide de démo propose le lien
 Google Drive.
