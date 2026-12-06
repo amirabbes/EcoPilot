@@ -15,6 +15,10 @@ Lien Google Drive : https://drive.google.com/file/d/1Hq71sPhBtdc5gzZ6pdRAC_GzWbD
 Parcours complet : requête en derja (LLM), image + question avec question proposée automatiquement (VLM), comparaison
 des modèles, choix de la région cloud, projection annuelle pour une organisation, puis bilan et plan d'action.
 
+**Sommaire** · [Le problème](#le-problème) · [La solution](#la-solution) · [Résultats](#résultats) ·
+[Lancer EcoPilot](#lancer-ecopilot-guide-pour-le-jury) · [Déploiement](#déploiement) · [Structure](#structure) ·
+[Limites](#limites) · [Références](#références)
+
 ## Le problème
 
 Les entreprises envoient la plupart de leurs requêtes vers un seul modèle haut de gamme « par défaut », souvent un
@@ -75,10 +79,10 @@ L'interface est un **parcours en 5 étapes** : chaque page répond à une questi
 
 | Page | Rôle |
 |---|---|
-| 1 · Assistant | Saisir une requête, puis obtenir le modèle recommandé, les économies contre les références A et B, une explication, la position sur la frontière de Pareto et les alternatives. La tâche, la langue et la longueur se corrigent d'un clic. On peut joindre une image (bouton, glisser-déposer, Ctrl+V) : EcoPilot montre comment un VLM la lit (redimensionnement, tuiles ou patchs, tokens visuels selon la famille de modèle) et conseille une résolution plus sobre. **Image + question** : l'image impose la vision, la question ajoute sa propre tâche (code, maths…) ; le modèle retenu doit passer les deux seuils de qualité. Cinq images de test sont proposées (`python -m scripts.make_samples`). L'image n'est ni stockée ni envoyée à une IA. |
-| 2 · Modèles | Pour une tâche : frontière de Pareto, plan carbone–eau et classement triable des 61 modèles |
+| 1 · Analyser | Deux entrées côte à côte : **texte seul (LLM)** à gauche, **image + question (VLM)** à droite ; le côté non choisi se floute. On obtient le modèle recommandé, les économies contre les références A et B, l'analyse (langue, tâche, certitude, corrigeables d'un clic), la frontière de Pareto et les alternatives. Partie VLM : image importée (bouton, glisser-déposer, Ctrl+V) ou l'une des 5 images de test ; une **question adaptée à l'image** est proposée en FR / EN / AR / derja et reste modifiable. L'image impose la vision, la question ajoute sa propre tâche (code, maths…) : le modèle doit passer les deux seuils de qualité. EcoPilot explique la lecture de l'image (tuiles, tokens visuels lus avant ceux de la question) et conseille une résolution plus sobre. L'image n'est ni stockée ni envoyée à une IA. |
+| 2 · Comparer | Pour une tâche : frontière de Pareto, plan carbone–eau et classement triable des 61 modèles |
 | 3 · Localiser (réseau) | Routage façon télécom : graphe ville → région cloud → modèle. Plus court chemin sous contraintes (qualité, délai, zone de résidence des données), route de secours chez un autre fournisseur, carte du réseau animée et classement des chemins. |
-| 4 · Simulateur entreprise | Volume, répartition des tâches et des longueurs, impact annuel, équivalences, budget CO₂ et eau, politique de routage, CO₂ supplémentaire évité grâce au choix des régions. Les scénarios sont enregistrés en base. |
+| 4 · Projeter | Volume, répartition des tâches et des longueurs, impact annuel, équivalences, budget CO₂ et eau, politique de routage, CO₂ supplémentaire évité grâce au choix des régions. Les scénarios sont enregistrés en base. |
 | 5 · Bilan & plan d'action | Synthèse des étapes (recommandation, justification, région conseillée, gains annuels et équivalences), répartition des requêtes entre modèles, plan d'action en 5 points, politique de routage par type de requête. Imprimable en PDF. |
 | Historique | Requêtes routées, impact évité cumulé, avis des utilisateurs. Un bouton réentraîne le classifieur avec les corrections. |
 | Résultats & méthode | Gains, ablation, métriques NLP, choix du seuil de confiance, formules, limites |
@@ -119,43 +123,182 @@ Battre B montre que le gain ne vient pas seulement d'un mauvais choix par défau
 
 Le détail est dans [results/summary.md](results/summary.md).
 
-## Installation et lancement
+## Lancer EcoPilot (guide pour le jury)
 
-Prérequis : Python 3.11 ou plus récent, et Node.js 20 ou plus récent.
+Trois façons de tester, de la plus rapide à la plus complète. Toutes les commandes se lancent **depuis le dossier du
+projet** (celui qui contient ce README).
+
+| Option | Prérequis | Temps | Pour quoi |
+|---|---|---|---|
+| **0. En ligne** | Un navigateur | 1 min | Voir l'application sans rien installer |
+| **1. Docker** | Docker Desktop | 5 min | Lancer l'application complète en une commande |
+| **2. Installation manuelle** | Python 3.11+ et Node.js 20+ | 10 min | Lancer, tester et reproduire les résultats |
+
+### Option 0 · En ligne
+
+Ouvrez **https://ecopilot-39g7.onrender.com**. Si le site était en veille, le premier chargement prend environ une
+minute, puis tout répond en moins d'une seconde.
+
+### Option 1 · Docker (une commande, sans Python ni Node.js)
 
 ```bash
-pip install -r requirements.txt
-python -m scripts.evaluate                # génère results/*.csv et results/summary.md
-cd frontend && npm install && npm run build && cd ..
-uvicorn backend.main:app --port 8000      # API + interface sur http://localhost:8000
-python -m pytest -q tests                 # 41 tests (moteur, vision, réseau, API)
+git clone https://github.com/amirabbes/EcoPilot.git
+cd EcoPilot
+docker build -t ecopilot .
+docker run --rm -p 8000:7860 ecopilot
 ```
 
-En développement, lancez le backend sur le port 8000, puis `npm run dev` dans `frontend/`. L'interface est alors servie
-sur http://localhost:5173 avec rechargement à chaud. La documentation interactive de l'API est sur
-http://localhost:8000/docs.
+Ouvrez ensuite **http://localhost:8000**. L'image construit l'interface, installe Python et précalcule le catalogue et
+le classifieur (environ 3 minutes la première fois). Arrêt : `Ctrl+C` dans le terminal.
 
-L'ancien prototype Streamlit reste disponible pour l'analyse :
-`pip install -r requirements-streamlit.txt`, puis `streamlit run app.py`.
+### Option 2 · Installation manuelle
+
+**Étape 1 · Récupérer le projet**
+
+```bash
+git clone https://github.com/amirabbes/EcoPilot.git
+cd EcoPilot
+```
+
+**Étape 2 · Créer l'environnement Python et installer les dépendances**
+
+Windows (PowerShell) :
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Linux / macOS :
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Vérification : `python --version` doit afficher 3.11 ou plus. Le préfixe `(.venv)` doit apparaître dans le terminal.
+
+**Étape 3 · Construire l'interface web**
+
+```bash
+cd frontend
+npm install
+npm run build
+cd ..
+```
+
+Vérification : le dossier `frontend/dist/` existe. Cette étape est nécessaire une seule fois (puis après chaque
+modification de l'interface).
+
+**Étape 4 · Lancer l'application**
+
+```bash
+python -m uvicorn backend.main:app --port 8000
+```
+
+Le serveur est prêt quand le terminal affiche `Application startup complete`. Ouvrez :
+
+| Adresse | Contenu |
+|---|---|
+| http://localhost:8000 | L'application (parcours en 5 étapes) |
+| http://localhost:8000/docs | La documentation interactive de l'API (chaque route peut être essayée) |
+
+Arrêt : `Ctrl+C`. Pour relancer plus tard, il suffit de réactiver l'environnement (étape 2, ligne `Activate`) et de
+refaire l'étape 4.
+
+**Étape 5 (facultative) · Démarrage plus rapide**
+
+```bash
+python -m scripts.warm_cache
+```
+
+Précalcule le catalogue (lu dans les 75 Mo du dataset) et le classifieur : le serveur démarre ensuite en moins d'une
+seconde au lieu d'environ 10 s. Les fichiers créés (`data/catalog.pkl`, `data/analyzer.pkl`) se régénèrent seuls si
+le dataset change.
+
+### Vérifier et reproduire les résultats
+
+Dans l'environnement activé, depuis le dossier du projet :
+
+```bash
+python -m pytest -q                 # 42 tests : moteur, impact, NLP, vision, réseau, simulateur, API (≈ 15 s)
+python -m scripts.evaluate          # recalcule results/*.csv et results/summary.md (≈ 1 min)
+```
+
+| Commande | Résultat attendu |
+|---|---|
+| `python -m pytest -q` | `42 passed` |
+| `python -m scripts.evaluate` | Gains par tâche, ablation, métriques NLP et choix du seuil, écrits dans `results/` |
+| `python -m core.data` | Date de l'instantané, nombre de modèles et couverture des benchmarks |
+| `python -m scripts.make_samples` | Régénère les 5 images de test de la partie VLM (`frontend/public/samples/`) |
+
+### Scénario de test en 5 minutes
+
+1. **Analyser · LLM** : dans la partie gauche, cliquez sur l'exemple **TN · Derja** → langue détectée « derja »,
+   tâche « Programmation », modèle recommandé et économies d'énergie, de CO₂ et d'eau par rapport à GPT-5 (high).
+2. **Analyser · VLM** : dans la partie droite, cliquez sur la vignette **Image + code** → double contrainte
+   « vision + programmation » et explication de la lecture de l'image en tokens. Importez ensuite une image de votre
+   PC : une question adaptée est proposée (boutons FR / EN / AR / TN), modifiable avant l'envoi.
+3. **Comparer** : frontière de Pareto qualité–impact et classement des modèles de la tâche.
+4. **Localiser** : route de Tunis vers la région cloud la moins carbonée, route de secours, graphe du réseau.
+5. **Projeter** puis **Bilan** : économies annuelles pour 50 000 requêtes par jour, puis plan d'action imprimable
+   (bouton « Imprimer / PDF »).
+
+Les étapes se déverrouillent dans l'ordre. Le bouton **Recommencer** de la page Bilan remet le parcours à zéro.
+
+### Mode développement (facultatif)
+
+Deux terminaux, environnement Python activé dans le premier :
+
+```bash
+python -m uvicorn backend.main:app --port 8000 --reload     # terminal 1 : API
+cd frontend && npm run dev                                   # terminal 2 : interface sur http://localhost:5173
+```
+
+L'interface de développement se recharge à chaque modification et transmet les appels `/api` au port 8000.
+
+### Dépannage
+
+| Problème | Solution |
+|---|---|
+| `Activate.ps1 cannot be loaded` (Windows) | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, puis relancer l'activation |
+| `python` introuvable ou version < 3.11 | Installer Python 3.11+ depuis python.org (cocher « Add to PATH ») ; sous Linux, utiliser `python3` |
+| `npm` introuvable | Installer Node.js 20+ (LTS) depuis nodejs.org, puis rouvrir le terminal |
+| Page blanche ou « Not Found » sur http://localhost:8000 | L'interface n'est pas construite : refaire l'étape 3 (`npm run build`) |
+| Bandeau « Serveur injoignable » dans l'interface | Le serveur n'est pas lancé : étape 4 |
+| `address already in use` / port 8000 occupé | Lancer sur un autre port : `--port 8010`, puis ouvrir http://localhost:8010 |
+| Caractères mal affichés dans la console Windows | `$env:PYTHONIOENCODING="utf-8"` avant la commande |
+| Repartir d'un historique vide | Arrêter le serveur et supprimer `data/ecopilot.db` (recréé au démarrage) |
+
+### Fichiers de dépendances
 
 | Fichier | Contenu | Usage |
 |---|---|---|
-| `requirements-deploy.txt` | Exécution seule : pandas, numpy, scikit-learn, Pillow, FastAPI, Uvicorn, SQLAlchemy | Image Docker / serveur |
+| `requirements-deploy.txt` | Exécution seule : pandas, numpy, scikit-learn, Pillow, FastAPI, pydantic, Uvicorn, SQLAlchemy | Image Docker / serveur |
 | `requirements.txt` | Exécution + évaluation (`tabulate`) + tests (`pytest`, `httpx`) | Installation complète |
-| `requirements-streamlit.txt` | Streamlit et Plotly | Prototype facultatif |
+| `requirements-streamlit.txt` | Streamlit et Plotly | Ancien prototype facultatif : `streamlit run app.py` |
+| `frontend/package.json` | React, TypeScript, Vite, Recharts, lucide-react | Interface web (`npm install`) |
 
-Les versions sont encadrées (`>=` version testée, `<` version majeure suivante) : les 41 tests passent avec les
+Les versions Python sont encadrées (`>=` version testée, `<` version majeure suivante) : les tests passent avec les
 versions installées par défaut sous Windows et sous Linux (Docker).
 
 ## Déploiement
 
 L'API FastAPI sert aussi l'interface construite : **un seul service** suffit. Le `Dockerfile` construit l'interface
-(Node 22), puis lance l'API (Python 3.11) sur le port donné par la variable `PORT`. L'application occupe environ 280 Mo de mémoire.
+(Node 22), puis lance l'API (Python 3.11) sur le port donné par la variable `PORT`. Le catalogue et le classifieur
+sont précalculés pendant la construction : démarrage en moins d'une minute même avec 0,1 processeur, environ 150 Mo de
+mémoire.
 
 **Render (gratuit, depuis GitHub)**
 1. Poussez le dépôt sur GitHub.
 2. Sur render.com : *New* → *Web Service* → choisissez le dépôt. Render détecte le `Dockerfile`.
-3. Choisissez l'offre *Free*, puis *Deploy*. L'URL publique est du type `https://ecopilot-xxxx.onrender.com`.
+3. Choisissez l'offre *Free*, la région *Frankfurt*, et indiquez `/api/health` comme *Health Check Path*.
+4. *Deploy* : l'URL publique est du type `https://ecopilot-xxxx.onrender.com`. Avec *Auto-Deploy* sur *On Commit*,
+   chaque `git push` sur `main` redéploie le site.
 
 **En local avec Docker**
 ```bash
@@ -170,25 +313,30 @@ persistant et pointez `ECOPILOT_DB` dessus (par exemple `sqlite:////data/ecopilo
 ## Structure
 
 ```
-backend/main.py         API FastAPI (routage, modèles, simulation, historique, scénarios, réentraînement)
-backend/db.py           Modèles SQLAlchemy (SQLite : data/ecopilot.db)
-frontend/src/           Application React (pages/, components/, api.ts, styles.css)
-app.py                  Prototype Streamlit (analyse)
-core/simulator.py       Projection annuelle entreprise
-core/config.py          Tâches, benchmarks, modes, références, constantes
-core/data.py            Chargement et nettoyage du dataset (dernier instantané)
-core/impact.py          Formules énergie / CO₂ / eau, mode concis, impact relatif
-core/nlp.py             Normalisation, langue, signaux, classifieur, évaluation
-core/router.py          Optimisation sous contraintes, Pareto, références A et B
-core/topology.py        Routage réseau : régions cloud, délai estimé, plus court chemin, route de secours
-core/vision.py          Analyse locale d'image et tokens visuels par famille de VLM
-dataset/cloud_regions.csv               Régions Azure / AWS / Google et leur réseau électrique
-dataset/google_region_carbon_2024.csv   Intensité carbone par région (Google Cloud, Apache 2.0)
-scripts/evaluate.py     Gains, ablation, NLP, bout en bout, choix du seuil
-data/prompts_labeled.csv  Requêtes étiquetées (8 tâches × 4 langues)
-doc/architecture.mmd    Architecture (Mermaid)
-results/                Résultats générés
-tests/                  Tests unitaires
+backend/main.py            API FastAPI (routage, modèles, réseau, image, simulation, historique, réentraînement)
+backend/db.py              Modèles SQLAlchemy (SQLite : data/ecopilot.db, créé au démarrage)
+core/config.py             Tâches, benchmarks, modes, références, constantes
+core/data.py               Chargement et nettoyage du dataset (dernier instantané), cache du catalogue
+core/impact.py             Formules énergie / CO₂ / eau, mode concis, impact relatif
+core/nlp.py                Normalisation, langue, signaux, classifieur, évaluation
+core/router.py             Optimisation sous contraintes, Pareto, références A et B, double contrainte image + question
+core/topology.py           Routage réseau : régions cloud, délai estimé, plus court chemin, route de secours
+core/vision.py             Analyse locale d'image et tokens visuels par famille de VLM
+core/simulator.py          Projection annuelle entreprise (avec cache par type de requête)
+frontend/src/pages/        Les pages : Home, Assistant (étape 1), Models, Network, Simulator, Report, History, Method
+frontend/src/components/   Composants (graphiques, graphe réseau, vision, navigation, aide)
+frontend/src/autoPrompt.ts Questions proposées selon l'image (FR / EN / AR / derja)
+frontend/public/samples/   5 images de test de la partie VLM
+dataset/                   Dataset MindShift 3.0, régions cloud, intensité carbone par région
+data/prompts_labeled.csv   Requêtes étiquetées (8 tâches × 4 langues) pour entraîner le classifieur
+scripts/evaluate.py        Gains, ablation, NLP, bout en bout, choix du seuil → results/
+scripts/warm_cache.py      Précalcul du catalogue et du classifieur (démarrage rapide)
+scripts/make_samples.py    Génération des images de test
+tests/                     42 tests (pytest)
+results/                   Résultats générés par scripts/evaluate.py
+doc/architecture.mmd       Architecture (Mermaid)
+Dockerfile                 Image unique : interface construite + API
+app.py                     Ancien prototype Streamlit (analyse)
 ```
 
 ## Limites
