@@ -1,0 +1,196 @@
+text,task,lang
+"Write a Python function that merges two sorted lists",code,en
+"Fix this bug: TypeError 'NoneType' object is not subscriptable in my Flask app",code,en
+"How do I reverse a linked list in Java?",code,en
+"Convert this SQL query into a pandas groupby",code,en
+"Write a React component with a button that toggles dark mode",code,en
+"My JavaScript fetch returns undefined, here is the code: fetch(url).then(r => r.json)",code,en
+"Write a unit test with pytest for my login function",code,en
+"Écris une fonction Python qui calcule la factorielle d'un nombre",code,fr
+"Corrige cette erreur : IndexError list index out of range dans ma boucle for",code,fr
+"Comment créer une API REST avec FastAPI ?",code,fr
+"Optimise cette requête SQL trop lente : SELECT * FROM commandes WHERE client_id = 5",code,fr
+"Écris un script bash qui sauvegarde un dossier chaque nuit",code,fr
+"Pourquoi mon application React affiche une page blanche ?",code,fr
+"Traduis ce code Java en C# : public class Main { }",code,fr
+"اكتب دالة بلغة بايثون لترتيب قائمة من الأرقام",code,ar
+"كيف أصلح الخطأ NullPointerException في برنامج جافا؟",code,ar
+"اكتب كود HTML و CSS لصفحة تسجيل الدخول",code,ar
+"ما الفرق بين القائمة والقاموس في بايثون مع مثال برمجي",code,ar
+"اشرح لي كيف أستخدم git لإنشاء فرع جديد",code,ar
+"اكتب استعلام SQL لحساب عدد الطلبات لكل زبون",code,ar
+"ktebli code python ya3mel tri l liste",code,derja
+"3andi erreur fel code mte3i TypeError chnowa na3mel",code,derja
+"kifech na3mel API b flask ?",code,derja
+"a3tini script javascript ybadel couleur el bouton ki nenzel 3lih",code,derja
+"el code mte3i ma yemchich, famma bug fel boucle for",code,derja
+"كيفاش نكتب فونكسيون في بايثون تحسب المجموع",code,derja
+"عندي مشكل في الكود متاعي يعطيني erreur كي نلانسي",code,derja
+"Solve the equation 3x^2 - 5x + 2 = 0",math,en
+"Compute the integral of x*e^x from 0 to 1",math,en
+"Prove that the square root of 2 is irrational",math,en
+"What is the derivative of sin(x)^2 * ln(x)?",math,en
+"Find the probability of getting at least two heads in five coin tosses",math,en
+"How many ways can 6 people sit around a round table?",math,en
+"Résous le système : 2x + y = 5 et x - y = 1",math,fr
+"Calcule la limite de (1 + 1/n)^n quand n tend vers l'infini",math,fr
+"Démontre par récurrence que la somme des n premiers entiers vaut n(n+1)/2",math,fr
+"Quelle est la dérivée de f(x) = x^3 * cos(x) ?",math,fr
+"Calcule le déterminant de la matrice [[2,1],[3,4]]",math,fr
+"Combien de nombres premiers y a-t-il entre 1 et 100 ?",math,fr
+"حل المعادلة 2x + 7 = 15",math,ar
+"احسب تكامل الدالة x^2 من 0 إلى 3",math,ar
+"أثبت أن مجموع زوايا المثلث يساوي 180 درجة",math,ar
+"ما هو احتمال الحصول على رقم زوجي عند رمي حجر نرد؟",math,ar
+"احسب مشتقة الدالة f(x) = x^4 - 3x",math,ar
+"أوجد قيمة x إذا كان log(x) = 2",math,ar
+"7ell l equation hedhi 5x - 3 = 12",math,derja
+"kifech n7seb l integrale mta3 x^2 ?",math,derja
+"3aweni fel exercice mta3 les probabilités, 3 boules 7omr w 2 zor9in",math,derja
+"chnowa el derivée mta3 cos(x) * x ?",math,derja
+"عاوني نحل المعادلة هاذي x^2 - 4 = 0",math,derja
+"قداش يساوي 15 بالمية من 240 ؟",math,derja
+"Why is the sky blue? Explain Rayleigh scattering",science,en
+"What happens during mitosis?",science,en
+"Explain quantum entanglement in simple terms",science,en
+"How does a vaccine train the immune system?",science,en
+"What is the difference between nuclear fission and fusion?",science,en
+"Why does ice float on water?",science,en
+"Explique la photosynthèse et son équation chimique",science,fr
+"Quelle est la différence entre un virus et une bactérie ?",science,fr
+"Comment fonctionne un trou noir ?",science,fr
+"Pourquoi la Lune a-t-elle des phases ?",science,fr
+"Explique la loi de la gravitation universelle de Newton",science,fr
+"Qu'est-ce que l'ADN et comment se réplique-t-il ?",science,fr
+"اشرح عملية التمثيل الضوئي عند النباتات",science,ar
+"ما الفرق بين الخلية النباتية والخلية الحيوانية؟",science,ar
+"لماذا تحدث الزلازل؟",science,ar
+"كيف يعمل جهاز المناعة في جسم الإنسان؟",science,ar
+"ما هي نظرية النسبية لأينشتاين؟",science,ar
+"لماذا يغلي الماء عند 100 درجة مئوية؟",science,ar
+"3lech sma zar9a ? fasarli l physique mta3ha",science,derja
+"chnowa el far9 bin virus w bactérie ?",science,derja
+"kifech ye5dem el 9alb fel jism ?",science,derja
+"fasarli el photosynthèse b tari9a sahla",science,derja
+"علاش البحر مالح ؟",science,derja
+"كيفاش تتكون السحاب و تطيح الشتاء ؟",science,derja
+"Rewrite this paragraph in exactly three bullet points, no more than 15 words each",instructions,en
+"Write a formal email to my manager asking for a day off, under 100 words",instructions,en
+"Translate this sentence to Spanish and keep the same tone: thank you for your patience",instructions,en
+"Summarize the following text in one sentence starting with the word Overall",instructions,en
+"Reformat this list as a JSON array with keys name and age",instructions,en
+"Write a haiku about autumn, all in lowercase",instructions,en
+"Reformule ce texte en trois phrases courtes avec un ton professionnel",instructions,fr
+"Rédige un mail de relance poli à un client, maximum 80 mots",instructions,fr
+"Traduis ce paragraphe en anglais sans changer la mise en forme",instructions,fr
+"Transforme ce texte en tableau à deux colonnes : avantages et inconvénients",instructions,fr
+"Écris une lettre de motivation pour un stage en respectant un plan en trois parties",instructions,fr
+"Corrige l'orthographe de ce texte sans modifier le style",instructions,fr
+"أعد صياغة هذه الفقرة في ثلاث نقاط فقط",instructions,ar
+"اكتب رسالة رسمية إلى المدير لطلب إجازة في أقل من مئة كلمة",instructions,ar
+"ترجم هذه الجملة إلى الفرنسية مع الحفاظ على الأسلوب",instructions,ar
+"لخص النص التالي في جملة واحدة",instructions,ar
+"صحح الأخطاء الإملائية في هذا النص دون تغيير المعنى",instructions,ar
+"حول هذه المعلومات إلى جدول من عمودين",instructions,ar
+"3awed ekteb el texte hedha b tari9a professionnelle w 9sira",instructions,derja
+"ekteb mail lel prof bech n9olou eni malade, mouch akthar men 5 jomal",instructions,derja
+"tarjem el jomla hedhi lel anglais",instructions,derja
+"9asarli el paragraphe hedha f 3 points",instructions,derja
+"اكتبلي ميساج رسمي للمدير نطلب فيه كونجي",instructions,derja
+"صلحلي الأخطاء في النص هذا من غير ما تبدل المعنى",instructions,derja
+"Summarize this 80-page annual report and list the five main risks",long_context,en
+"Here is the full contract, find every clause about termination and penalties",long_context,en
+"Read these 30 customer reviews and extract the recurring complaints",long_context,en
+"Compare the three research papers below and highlight their disagreements",long_context,en
+"Analyze this entire codebase dump and explain the architecture",long_context,en
+"Answer questions using only the long meeting transcript pasted below",long_context,en
+"Résume ce rapport de 60 pages et donne les points clés",long_context,fr
+"Voici le cahier des charges complet, liste toutes les exigences techniques",long_context,fr
+"Analyse ce long document juridique et trouve les clauses abusives",long_context,fr
+"Lis toute la transcription de la réunion ci-dessous et fais un compte rendu",long_context,fr
+"Compare ces deux longs contrats et indique les différences",long_context,fr
+"À partir du livre entier collé ci-dessous, résume chaque chapitre",long_context,fr
+"لخص هذا التقرير الطويل المكون من خمسين صفحة",long_context,ar
+"اقرأ العقد الكامل التالي واستخرج كل البنود المتعلقة بالفسخ",long_context,ar
+"حلل هذه الوثيقة الطويلة واستخرج أهم الأفكار",long_context,ar
+"قارن بين المقالات العلمية الثلاث التالية",long_context,ar
+"لخص كل فصل من فصول الكتاب المرفق أدناه",long_context,ar
+"اقرأ محضر الاجتماع الكامل وأجب عن الأسئلة",long_context,ar
+"9ra el rapport hedha kol (50 page) w 9olli chnowa a7sen 7ajet fih",long_context,derja
+"a3tini résumé mta3 el document el twil hedha",long_context,derja
+"9aren bin el zouz contrats hedhom w 9olli el far9",long_context,derja
+"9ra el mémoire mte3i el kol w 9olli chnowa nzid",long_context,derja
+"اقرالي الكتاب هذا الكل و لخصلي كل فصل",long_context,derja
+"عندي ملف طويل برشا، لخصهولي في صفحة",long_context,derja
+"Book me a flight from Tunis to Paris next Friday and add it to my calendar",agentic,en
+"Search the web for the latest GPU prices and update my spreadsheet",agentic,en
+"Use the API to fetch today's weather and send me a summary by email",agentic,en
+"Run the test suite in the terminal, fix the failing tests and commit",agentic,en
+"Check my inbox, find invoices from last month and save them to a folder",agentic,en
+"Plan a workflow that scrapes a website and stores the results in a database",agentic,en
+"Réserve-moi une table pour quatre personnes demain soir et envoie la confirmation",agentic,fr
+"Cherche sur internet les horaires des trains Sfax Tunis et ajoute-les à mon agenda",agentic,fr
+"Exécute le script de déploiement puis vérifie que le serveur répond",agentic,fr
+"Utilise l'outil de calendrier pour planifier une réunion avec l'équipe lundi",agentic,fr
+"Récupère les données de l'API météo et génère un rapport automatique",agentic,fr
+"Ouvre le terminal, installe les dépendances et lance les tests",agentic,fr
+"احجز لي تذكرة طيران من تونس إلى روما يوم الجمعة",agentic,ar
+"ابحث في الإنترنت عن أسعار الحواسيب وأرسل لي النتائج بالبريد",agentic,ar
+"استخدم التقويم لتحديد موعد اجتماع مع الفريق يوم الاثنين",agentic,ar
+"نفذ الأوامر في الطرفية وثبت المكتبات المطلوبة",agentic,ar
+"اجمع الفواتير من بريدي الإلكتروني وضعها في ملف",agentic,ar
+"أرسل رسالة تذكير إلى كل أعضاء الفريق غدا صباحا",agentic,ar
+"7ajzli billet tayara l paris nhar el jom3a",agentic,derja
+"lawajli 3al les prix mta3 les pc w ab3athli el résultat par mail",agentic,derja
+"zid réunion fel calendrier mte3i nhar el thneen",agentic,derja
+"lanci les tests fel terminal w sala7 elli yfaliw",agentic,derja
+"احجزلي طاولة في ريستو غدوة في الليل",agentic,derja
+"ابعث ميساج للجماعة الكل باش يتذكروا الاجتماع",agentic,derja
+"Describe what is in this image",vision,en
+"What does the chart in this screenshot show?",vision,en
+"Read the text in this photo of a receipt",vision,en
+"Is there a cat in this picture?",vision,en
+"Explain the diagram in the attached image",vision,en
+"Identify the plant in this photo",vision,en
+"Décris cette photo en détail",vision,fr
+"Que montre le graphique de cette capture d'écran ?",vision,fr
+"Lis le texte écrit sur cette image",vision,fr
+"Quel est ce monument sur la photo ?",vision,fr
+"Explique le schéma dans l'image jointe",vision,fr
+"Combien de personnes y a-t-il sur cette photo ?",vision,fr
+"صف لي ما يوجد في هذه الصورة",vision,ar
+"ماذا يوضح الرسم البياني في هذه الصورة؟",vision,ar
+"اقرأ النص الموجود في الصورة",vision,ar
+"ما اسم هذا النبات في الصورة؟",vision,ar
+"اشرح المخطط الموجود في الصورة المرفقة",vision,ar
+"كم عدد الأشخاص في هذه الصورة؟",vision,ar
+"chnowa famma fel taswira hedhi ?",vision,derja
+"a9ra el kteba elli fel photo",vision,derja
+"fasarli el schéma elli fel taswira",vision,derja
+"chnowa esm el blassa hedhi fel photo ?",vision,derja
+"شنوة فما في التصويرة هاذي ؟",vision,derja
+"اقرالي الكتيبة اللي في الفوتو",vision,derja
+"Hello, how are you?",general,en
+"Give me a good name for my cat",general,en
+"What should I cook tonight?",general,en
+"Tell me a joke",general,en
+"What is the capital of Canada?",general,en
+"Recommend a good book for the weekend",general,en
+"Bonjour, ça va ?",general,fr
+"Donne-moi une idée de cadeau pour ma mère",general,fr
+"C'est quoi la capitale de l'Australie ?",general,fr
+"Raconte-moi une blague",general,fr
+"Que faire ce week-end à Sfax ?",general,fr
+"Merci pour ton aide !",general,fr
+"مرحبا، كيف حالك؟",general,ar
+"ما هي عاصمة اليابان؟",general,ar
+"اقترح علي اسما لقطتي",general,ar
+"احك لي نكتة",general,ar
+"ما هو أفضل وقت لزيارة تونس؟",general,ar
+"شكرا جزيلا على المساعدة",general,ar
+"ahla, chnowa a7walek ?",general,derja
+"3aslema, labes ?",general,derja
+"chnowa notbo5 lyoum ?",general,derja
+"9olli nokta",general,derja
+"يعيشك، شنوة أحوالك ؟",general,derja
+"وين نمشي نهار الأحد في صفاقس ؟",general,derja

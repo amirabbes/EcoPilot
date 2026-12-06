@@ -1,0 +1,196 @@
+lang,tâche_réelle,tâche_prédite,confiance,correct,prudence,choix,seuil_respecté_sans_prudence,seuil_respecté_avec_prudence,gain_énergie_vs_A_sans_prudence,gain_énergie_vs_A_avec_prudence
+en,code,code,0.9150527731252577,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,code,code,0.914963477794268,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,code,code,0.7295756506637932,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,code,code,0.7602062441950285,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,code,instructions,0.36627261822673635,False,True,GPT-5 (medium),False,False,0.8652136095930322,0.48361186812472656
+en,code,code,0.7739358910853203,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,code,code,0.9513010671476112,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,code,code,0.9401217831395146,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,code,code,0.9153934006360629,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,code,code,0.7873373866806082,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,code,code,0.7626862958650203,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,code,agentic,0.26253456488438054,False,True,GPT-5 (medium),False,False,0.8721932174769305,0.48361186812472656
+fr,code,science,0.7163349655086263,False,False,Gemini 2.5 Flash (Vertex),False,False,0.9261192405710512,0.9261192405710512
+fr,code,code,0.8761271942374284,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+ar,code,instructions,0.26894179906020405,False,True,GPT-5 (high),True,True,0.0,0.0
+ar,code,code,0.8809817690011337,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+ar,code,code,0.9491936460502036,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+ar,code,code,0.2707859441351188,True,True,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+ar,code,code,0.9070213978153994,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+ar,code,code,0.9193054065854968,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,code,code,0.9046431028809834,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,code,code,0.9029246373301106,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,code,code,0.5480095079009771,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,code,code,0.93207032665912,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,code,code,0.8427847923106367,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,code,instructions,0.21752676098696375,False,True,GPT-5 (high),True,True,0.0,0.0
+derja,code,long_context,0.2758883078386187,False,True,GPT-5 (medium),False,False,0.3557395272698223,0.3557395272698223
+en,math,math,0.991916300794411,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,math,math,0.9408939190770242,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,math,math,0.8396159937422342,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,math,math,0.9236913503172367,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,math,math,0.7223961962150698,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,math,science,0.506939036170547,False,False,Gemini 2.5 Flash (Vertex),False,False,0.9261192405710512,0.9261192405710512
+fr,math,long_context,0.3178930141152134,False,True,o3,True,True,0.7563321677798516,0.7563321677798516
+fr,math,math,0.9045634602312513,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,math,math,0.9243694583241119,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,math,math,0.972927457371963,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,math,math,0.9505388325274938,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,math,science,0.40315787922790536,False,True,Gemini 2.5 Pro (AI Studio),False,True,0.9261192405710512,0.9167341050112732
+ar,math,math,0.9973200409715427,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+ar,math,math,0.9651025845378951,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+ar,math,long_context,0.2671333460157541,False,True,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+ar,math,science,0.6842714164381616,False,False,Gemini 2.5 Pro (AI Studio),False,False,0.9167341050112732,0.9167341050112732
+ar,math,math,0.9644116209874558,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+ar,math,long_context,0.22140327060787124,False,True,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+derja,math,math,0.9916425624002011,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,math,math,0.9364399533238776,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,math,math,0.9612898217977552,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,math,general,0.31424728418769415,False,True,Gemini 2.5 Pro (AI Studio),False,False,0.9826068568083245,0.892950645658137
+derja,math,math,0.966369598715691,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+derja,math,math,0.5271876827421714,True,False,o4-mini (high),True,True,0.8434210083684436,0.8434210083684436
+en,science,science,0.6045762986838326,True,False,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+en,science,general,0.4425588839085131,False,True,Gemini 2.5 Pro (AI Studio),False,True,0.9826068568083245,0.892950645658137
+en,science,long_context,0.241227401625366,False,True,o3,True,True,0.7563321677798516,0.7563321677798516
+en,science,science,0.47095955268169104,True,True,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+en,science,science,0.4282550250882817,True,True,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+en,science,science,0.46371437564264234,True,True,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+fr,science,math,0.708361640267141,False,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,science,science,0.5670900761943732,True,False,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+fr,science,science,0.4692606890598548,True,True,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+fr,science,science,0.35806153256464424,True,True,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+fr,science,agentic,0.2590529864681266,False,True,GPT-5 (medium),True,True,0.8721932174769305,0.48361186812472656
+fr,science,science,0.6646785829970563,True,False,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+ar,science,long_context,0.23834363145943696,False,True,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+ar,science,science,0.6103862292896131,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+ar,science,general,0.4337261362237909,False,True,Gemini 2.5 Pro (AI Studio),False,True,0.9826068568083245,0.892950645658137
+ar,science,science,0.38982416195994146,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+ar,science,science,0.5411149354847292,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+ar,science,math,0.5699227153957773,False,False,o4-mini (high),False,False,0.8434210083684436,0.8434210083684436
+derja,science,science,0.7320856037609011,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+derja,science,science,0.33201280603148275,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+derja,science,science,0.40596024626588884,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+derja,science,vision,0.39027475452535243,False,True,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+derja,science,general,0.46108798212820556,False,True,Gemini 2.5 Pro (AI Studio),False,True,0.9826068568083245,0.892950645658137
+derja,science,science,0.49935124316446444,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,instructions,instructions,0.66512088831295,True,False,GPT-5 mini (medium),True,True,0.8652136095930322,0.8652136095930322
+en,instructions,instructions,0.48291347145002306,True,True,Kimi K2 Thinking,True,True,0.8652136095930322,0.7705701740671804
+en,instructions,instructions,0.38076768305513436,True,True,GPT-5 (medium),True,True,0.8652136095930322,0.48361186812472656
+en,instructions,instructions,0.3778912155408193,True,True,GPT-5 (medium),True,True,0.8652136095930322,0.48361186812472656
+en,instructions,instructions,0.31406422774430204,True,True,GPT-5 (medium),True,True,0.8652136095930322,0.48361186812472656
+en,instructions,agentic,0.23953197677950325,False,True,GPT-5 (medium),False,True,0.8721932174769305,0.48361186812472656
+fr,instructions,instructions,0.5313565597271048,True,False,GPT-5 mini (medium),True,True,0.8652136095930322,0.8652136095930322
+fr,instructions,instructions,0.29914285146969055,True,True,GPT-5 (medium),True,True,0.8652136095930322,0.48361186812472656
+fr,instructions,instructions,0.7281090207239702,True,False,GPT-5 mini (medium),True,True,0.8652136095930322,0.8652136095930322
+fr,instructions,instructions,0.47073634955796245,True,True,GPT-5 (medium),True,True,0.8652136095930322,0.48361186812472656
+fr,instructions,agentic,0.31064020251180513,False,True,GPT-5 (medium),False,True,0.8721932174769305,0.48361186812472656
+fr,instructions,instructions,0.3438659811167764,True,True,GPT-5 (medium),True,True,0.8652136095930322,0.48361186812472656
+ar,instructions,vision,0.303282733912233,False,True,Gemini 2.5 Pro (AI Studio),False,False,0.892950645658137,0.892950645658137
+ar,instructions,instructions,0.4280736607706593,True,True,GPT-5 (high),True,True,0.0,0.0
+ar,instructions,instructions,0.35488767752522715,True,True,GPT-5 (high),True,True,0.0,0.0
+ar,instructions,long_context,0.2903321284460294,False,True,GPT-5 (high),False,True,0.3557395272698223,0.0
+ar,instructions,instructions,0.2896351602037601,True,True,GPT-5 (high),True,True,0.0,0.0
+ar,instructions,long_context,0.25027764973974204,False,True,GPT-5 (medium),False,False,0.3557395272698223,0.3557395272698223
+derja,instructions,instructions,0.36144551529587093,True,True,GPT-5 (high),True,True,0.0,0.0
+derja,instructions,instructions,0.4675347630450482,True,True,GPT-5 (high),True,True,0.0,0.0
+derja,instructions,instructions,0.29917461599061335,True,True,GPT-5 (high),True,True,0.0,0.0
+derja,instructions,instructions,0.3546940142131566,True,True,GPT-5 (high),True,True,0.0,0.0
+derja,instructions,instructions,0.3445607644062703,True,True,GPT-5 (high),True,True,0.0,0.0
+derja,instructions,instructions,0.2981271422411549,True,True,GPT-5 (high),True,True,0.0,0.0
+en,long_context,instructions,0.3501223490603194,False,True,GPT-5 (medium),False,True,0.8652136095930322,0.48361186812472656
+en,long_context,agentic,0.4451689552526262,False,True,GPT-5 (medium),False,True,0.8721932174769305,0.48361186812472656
+en,long_context,long_context,0.45488771893797303,True,True,GPT-5 (medium),True,True,0.7563321677798516,0.3557395272698223
+en,long_context,long_context,0.40746513521389005,True,True,GPT-5 (medium),True,True,0.7563321677798516,0.3557395272698223
+en,long_context,long_context,0.24281912148680593,True,True,GPT-5 (medium),True,True,0.7563321677798516,0.3557395272698223
+en,long_context,long_context,0.3572405915172521,True,True,GPT-5 (medium),True,True,0.7563321677798516,0.3557395272698223
+fr,long_context,long_context,0.2931915310139183,True,True,GPT-5 (medium),True,True,0.7563321677798516,0.3557395272698223
+fr,long_context,agentic,0.3507597508547062,False,True,GPT-5 (medium),False,True,0.860153997994579,0.3557395272698223
+fr,long_context,long_context,0.5626940916640835,True,False,o3,True,True,0.7563321677798516,0.7563321677798516
+fr,long_context,long_context,0.4033138407223649,True,True,GPT-5 (medium),True,True,0.7563321677798516,0.3557395272698223
+fr,long_context,long_context,0.517815082155118,True,False,o3,True,True,0.7563321677798516,0.7563321677798516
+fr,long_context,code,0.9138311081616701,False,False,Gemini 2.5 Pro (AI Studio),False,False,0.9167341050112732,0.9167341050112732
+ar,long_context,long_context,0.3271467626684645,True,True,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+ar,long_context,long_context,0.46570640125402407,True,True,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+ar,long_context,long_context,0.2690601978268429,True,True,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+ar,long_context,instructions,0.32301423619583125,False,True,GPT-5 (high),True,True,0.0,0.0
+ar,long_context,long_context,0.5365424221305187,True,False,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+ar,long_context,agentic,0.4061529173073589,False,True,Grok 3 mini Reasoning (high) Fast,False,False,0.8721932174769305,0.8721932174769305
+derja,long_context,long_context,0.5971868637216229,True,False,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+derja,long_context,long_context,0.3604612420367746,True,True,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+derja,long_context,instructions,0.3166949337153307,False,True,GPT-5 (high),True,True,0.0,0.0
+derja,long_context,long_context,0.4373692614818147,True,True,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+derja,long_context,long_context,0.5316580689230173,True,False,GPT-5 (medium),True,True,0.3557395272698223,0.3557395272698223
+derja,long_context,agentic,0.24144736989355334,False,True,Grok 3 mini Reasoning (high) Fast,False,False,0.8721932174769305,0.8721932174769305
+en,agentic,agentic,0.5445397291540602,True,False,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+en,agentic,agentic,0.39124953840788806,True,True,GPT-5 (medium),True,True,0.8721932174769305,0.48361186812472656
+en,agentic,code,0.8186823784547004,False,False,Gemini 2.5 Pro (AI Studio),False,False,0.9167341050112732,0.9167341050112732
+en,agentic,agentic,0.5271159125464179,True,False,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+en,agentic,agentic,0.44778324125994734,True,True,GPT-5 (medium),True,True,0.8721932174769305,0.48361186812472656
+en,agentic,agentic,0.3335066664302467,True,True,GPT-5 (medium),True,True,0.8721932174769305,0.48361186812472656
+fr,agentic,instructions,0.30588396828151193,False,True,GPT-5 (medium),False,True,0.8652136095930322,0.48361186812472656
+fr,agentic,agentic,0.41117231476248106,True,True,GPT-5 (medium),True,True,0.8721932174769305,0.48361186812472656
+fr,agentic,agentic,0.28343346743141046,True,True,GPT-5 (medium),True,True,0.8721932174769305,0.48361186812472656
+fr,agentic,agentic,0.6101926052802453,True,False,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+fr,agentic,code,0.8880206924918813,False,False,Gemini 2.5 Pro (AI Studio),False,False,0.8809205069911047,0.8809205069911047
+fr,agentic,agentic,0.6737187429365112,True,False,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+ar,agentic,instructions,0.38163187201912324,False,True,GPT-5 (high),False,False,0.0,0.0
+ar,agentic,agentic,0.33132186700082134,True,True,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+ar,agentic,agentic,0.27634491160306357,True,True,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+ar,agentic,long_context,0.25489109283139066,False,True,GPT-5 (high),False,False,0.3557395272698223,0.0
+ar,agentic,agentic,0.30362409528828416,True,True,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+ar,agentic,instructions,0.3825548962900183,False,True,GPT-5 (high),False,False,0.0,0.0
+derja,agentic,instructions,0.33178089405499095,False,True,GPT-5 (high),False,False,0.0,0.0
+derja,agentic,agentic,0.3411983896265348,True,True,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+derja,agentic,agentic,0.38721994960817574,True,True,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+derja,agentic,agentic,0.5705774197251197,True,False,Grok 3 mini Reasoning (high) Fast,True,True,0.8721932174769305,0.8721932174769305
+derja,agentic,instructions,0.2874157446498908,False,True,GPT-5 (high),False,False,0.0,0.0
+derja,agentic,long_context,0.36058466138386613,False,True,GPT-5 (medium),False,False,0.3557395272698223,0.3557395272698223
+en,vision,vision,0.740048811136585,True,False,Gemini 2.5 Flash (Vertex),True,True,0.902210300903675,0.902210300903675
+en,vision,vision,0.40130226073880454,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.902210300903675,0.892950645658137
+en,vision,vision,0.536019993752096,True,False,Gemini 2.5 Flash (Vertex),True,True,0.902210300903675,0.902210300903675
+en,vision,vision,0.4563156674453034,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.902210300903675,0.892950645658137
+en,vision,vision,0.26687294342890916,True,True,o3,True,True,0.902210300903675,0.8605666783627286
+en,vision,vision,0.7290336818565339,True,False,Gemini 2.5 Flash (Vertex),True,True,0.902210300903675,0.902210300903675
+fr,vision,vision,0.7687521078259816,True,False,Gemini 2.5 Flash (Vertex),True,True,0.902210300903675,0.902210300903675
+fr,vision,science,0.4584859297444057,False,True,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+fr,vision,vision,0.5266589927109978,True,False,Gemini 2.5 Flash (Vertex),True,True,0.902210300903675,0.902210300903675
+fr,vision,vision,0.446491606645665,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.902210300903675,0.892950645658137
+fr,vision,vision,0.22069693412451621,True,True,GPT-5 (medium),True,True,0.902210300903675,0.541131297868784
+fr,vision,vision,0.5295125595260625,True,False,Gemini 2.5 Flash (Vertex),True,True,0.902210300903675,0.902210300903675
+ar,vision,vision,0.4804885082892242,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+ar,vision,vision,0.6470545682502262,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+ar,vision,vision,0.7241937603698712,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+ar,vision,vision,0.6180379853335908,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+ar,vision,vision,0.5779016006215804,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+ar,vision,vision,0.7712756271480814,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+derja,vision,vision,0.5414086529632857,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+derja,vision,vision,0.31945846227444624,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+derja,vision,agentic,0.219349498318045,False,True,Grok 3 mini Reasoning (high) Fast,False,False,0.8721932174769305,0.8721932174769305
+derja,vision,vision,0.6808209114224621,True,False,Gemini 2.5 Pro (AI Studio),True,True,0.892950645658137,0.892950645658137
+derja,vision,general,0.41440636290510313,False,True,Gemini 2.5 Pro (AI Studio),False,True,0.9826068568083245,0.892950645658137
+derja,vision,agentic,0.26388577067311425,False,True,Grok 3 mini Reasoning (high) Fast,False,False,0.8721932174769305,0.8721932174769305
+en,general,general,0.47016663062752534,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.9826068568083245,0.892950645658137
+en,general,general,0.3242042940344498,True,True,Kimi K2 Thinking,True,True,0.9826068568083245,0.7346080062625071
+en,general,general,0.44703939589921854,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.9826068568083245,0.892950645658137
+en,general,general,0.5127290080041085,True,False,Grok 3 mini Reasoning (high),True,True,0.9826068568083245,0.9826068568083245
+en,general,code,0.5299659904528623,False,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+en,general,general,0.3654983983251685,True,True,GPT-5 (medium),True,True,0.9826068568083245,0.541131297868784
+fr,general,general,0.6348817969208731,True,False,Grok 3 mini Reasoning (high),True,True,0.9826068568083245,0.9826068568083245
+fr,general,instructions,0.27455740256012523,False,True,Kimi K2 Thinking,True,True,0.8652136095930322,0.7705701740671804
+fr,general,code,0.6933825405607642,False,False,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+fr,general,general,0.5682979455540902,True,False,Grok 3 mini Reasoning (high),True,True,0.9826068568083245,0.9826068568083245
+fr,general,science,0.40825119049574093,False,True,Gemini 2.5 Flash (Vertex),True,True,0.9261192405710512,0.9261192405710512
+fr,general,general,0.36877990804305155,True,True,Kimi K2 Thinking,True,True,0.9826068568083245,0.7346080062625071
+ar,general,general,0.5396466569526557,True,False,Grok 3 mini Reasoning (high),True,True,0.9826068568083245,0.9826068568083245
+ar,general,science,0.41983850744275736,False,True,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+ar,general,general,0.3516790268328706,True,True,GPT-5 (high),True,True,0.9826068568083245,0.0
+ar,general,general,0.6173813135325876,True,False,Grok 3 mini Reasoning (high),True,True,0.9826068568083245,0.9826068568083245
+ar,general,science,0.37725030804253606,False,True,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732
+ar,general,general,0.2676410294179763,True,True,Grok 3 mini Reasoning (high),True,True,0.9826068568083245,0.9826068568083245
+derja,general,general,0.5948408828432361,True,False,Grok 3 mini Reasoning (high),True,True,0.9826068568083245,0.9826068568083245
+derja,general,general,0.5355183325114262,True,False,Grok 3 mini Reasoning (high),True,True,0.9826068568083245,0.9826068568083245
+derja,general,general,0.48949263640602997,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.9826068568083245,0.892950645658137
+derja,general,general,0.5014632355277354,True,False,Grok 3 mini Reasoning (high),True,True,0.9826068568083245,0.9826068568083245
+derja,general,general,0.39181049588233174,True,True,Gemini 2.5 Pro (AI Studio),True,True,0.9826068568083245,0.892950645658137
+derja,general,science,0.3283416093800605,False,True,Gemini 2.5 Pro (AI Studio),True,True,0.9167341050112732,0.9167341050112732

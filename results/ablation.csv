@@ -1,0 +1,25 @@
+tâche,étape,choix,gain_énergie_vs_A,gain_co2_vs_A,gain_eau_vs_A
+code,1. Choix du modèle (variante max par famille),Gemini 2.5 Pro (AI Studio),0.9167341050112732,0.9434281713458944,0.9752028484750858
+code,2. + niveau de raisonnement,Gemini 2.5 Pro (AI Studio),0.9167341050112732,0.9434281713458944,0.9752028484750858
+code,"3. + mode concis (α = 0,75)",Gemini 2.5 Pro (AI Studio),0.9229522840926614,0.9476528753688376,0.9770546646227547
+math,1. Choix du modèle (variante max par famille),Gemini 2.5 Pro (AI Studio),0.9167341050112732,0.9434281713458944,0.9752028484750858
+math,2. + niveau de raisonnement,Gemini 2.5 Pro (AI Studio),0.9167341050112732,0.9434281713458944,0.9752028484750858
+math,"3. + mode concis (α = 0,75)",Gemini 2.5 Pro (AI Studio),0.9229522840926614,0.9476528753688376,0.9770546646227547
+science,1. Choix du modèle (variante max par famille),Gemini 2.5 Flash (Vertex),0.9261192405710512,0.9498045428585672,0.9779978058653737
+science,2. + niveau de raisonnement,Gemini 2.5 Flash (Vertex),0.9261192405710512,0.9498045428585672,0.9779978058653737
+science,"3. + mode concis (α = 0,75)",Gemini 2.5 Flash (Vertex),0.9302321724260685,0.9525989171482995,0.9792226650281115
+instructions,1. Choix du modèle (variante max par famille),o4-mini (high),0.8434210083684436,0.8434210083684437,0.8434210083684436
+instructions,2. + niveau de raisonnement,GPT-5 mini (medium),0.8652136095930322,0.8652136095930322,0.8652136095930322
+instructions,"3. + mode concis (α = 0,75)",GPT-5 mini (medium),0.8789395349041338,0.8789395349041338,0.8789395349041338
+long_context,1. Choix du modèle (variante max par famille),o3,0.7563321677798516,0.7563321677798516,0.7563321677798516
+long_context,2. + niveau de raisonnement,o3,0.7563321677798516,0.7563321677798516,0.7563321677798516
+long_context,"3. + mode concis (α = 0,75)",o3,0.7967619881783099,0.7967619881783099,0.7967619881783099
+agentic,1. Choix du modèle (variante max par famille),Grok 3 mini Reasoning (high) Fast,0.8721932174769305,0.8552776139077007,0.9063975941391756
+agentic,2. + niveau de raisonnement,Grok 3 mini Reasoning (high) Fast,0.8721932174769305,0.8552776139077007,0.9063975941391756
+agentic,"3. + mode concis (α = 0,75)",Grok 3 mini Reasoning (high) Fast,0.8826765387681864,0.8671484336051523,0.9140753094755776
+vision,1. Choix du modèle (variante max par famille),Gemini 2.5 Flash (Vertex),0.902210300903675,0.9335605279669086,0.9708775605378932
+vision,2. + niveau de raisonnement,Gemini 2.5 Flash (Vertex),0.902210300903675,0.9335605279669086,0.9708775605378932
+vision,"3. + mode concis (α = 0,75)",Gemini 2.5 Flash (Vertex),0.9036866392456588,0.9345635696051388,0.9713172241669596
+general,1. Choix du modèle (variante max par famille),Grok 3 mini Reasoning (high),0.9826068568083245,0.9803048231506027,0.9872617085252985
+general,2. + niveau de raisonnement,Grok 3 mini Reasoning (high),0.9826068568083245,0.9803048231506027,0.9872617085252985
+general,"3. + mode concis (α = 0,75)",Grok 3 mini Reasoning (high),0.9831483618890118,0.980917998021381,0.9876582929423191

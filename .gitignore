@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.DS_Store
+.claude/settings.local.json
+node_modules/
+frontend/dist/
+data/ecopilot.db
+*.db-journal
+*.tsbuildinfo

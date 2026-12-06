@@ -1,0 +1,139 @@
+%% EcoPilot - Architecture finale (MVP hackathon MindShift 3.0)
+flowchart TB
+
+    %% ---------- 1. Entrées ----------
+    subgraph IN["1 - Entrées utilisateur"]
+        U1["Requête / prompt"]
+        U2["Préférences<br/>mode Éco / Équilibré / Performance<br/>priorité énergie, CO2 ou eau<br/>budget de latence"]
+        U4["Ville des utilisateurs + zone de résidence<br/>des données (toutes / Europe / UE)"]
+        U5["Image jointe (optionnelle)<br/>fichier, glisser-déposer, Ctrl+V"]
+        U3["Profil organisation<br/>volume de requêtes + mix de tâches<br/>mix longueurs défaut 70/25/5"]
+    end
+
+    %% ---------- 2. Données ----------
+    subgraph DATA["2 - Couche données"]
+        D1[("master_environmental_dataset.csv<br/>59 926 lignes x 109 colonnes")]
+        D2["Nettoyage<br/>pourcentages texte vers numérique,<br/>types mixtes, benchmarks vides écartés"]
+        D3["Dernier instantané par modèle<br/>Short / Medium / Long"]
+        D4[("Catalogue des candidats<br/>modèle + niveau de raisonnement si disponible<br/>benchmarks, latence P95, paramètres infra")]
+        D5[("Régions cloud Azure / AWS / Google<br/>+ intensité carbone du réseau 2024<br/>Google region-carbon-info, Apache 2.0")]
+        D1 --> D2 --> D3 --> D4
+    end
+
+    %% ---------- 3. Analyse de la requête ----------
+    subgraph CLS["3 - Analyse de la requête - NLP léger, sans LLM"]
+        X0[("Jeu de prompts étiquetés multilingue externe<br/>anglais, français, arabe, derja arabe + arabizi<br/>déclaré dans la déclaration d'usage")]
+        N1["Normalisation du texte<br/>minuscules, ponctuation, variantes arabizi"]
+        N2["Détection de langue<br/>EN / FR / AR / derja"]
+        N3["Signaux indépendants de la langue<br/>code, symboles maths, image jointe,<br/>longueur du prompt"]
+        C1["Classifieur TF-IDF n-grammes de caractères 2 à 5<br/>+ régression logistique, comparé à un SVM linéaire"]
+        C2["Type de tâche + confiance<br/>code, maths, science, instructions,<br/>contexte long, agentique, vision, général"]
+        C5{"Confiance >= 50 % ?"}
+        C6["Règle de prudence (contrainte robuste)<br/>seuil de qualité exigé sur chaque<br/>tâche plausible (80 % de probabilité)"]
+        C3["Longueur de réponse attendue<br/>Short / Medium / Long"]
+        C4["Mapping tâche vers benchmark<br/>LiveCodeBench, AIME 2025, GPQA Diamond,<br/>IFBench, AA-LCR, tau2-Bench, MMMU-Pro"]
+        C7["Seuil de qualité adapté à la langue<br/>relevé pour arabe et derja"]
+        X0 --> C1
+        N1 --> N2
+        N1 --> C1
+        N3 --> C1
+        C1 --> C2 --> C5
+        C5 -- "oui" --> C4
+        C5 -- "non" --> C6
+        C1 --> C3
+        N2 --> C7
+    end
+
+    %% ---------- 4. Moteur d'impact ----------
+    subgraph IMP["4 - Moteur d'impact physique - Jegham et al."]
+        I1["Énergie = (TTFT + tokens / débit) / 3600<br/>x (P_GPU x U_GPU + P_horsGPU x U_horsGPU) x PUE"]
+        I2["CO2 = Énergie x CIF<br/>Eau = Énergie / PUE x WUE_site + Énergie x WUE_source"]
+        I3["Mode concis - Hoxha et al.<br/>tokens de sortie x alpha, alpha 0,7 à 0,8<br/>effet estimé environ -25 % d'énergie"]
+        I4["Impact relatif vs référence<br/>moyenne de Énergie, CO2, Eau en % de GPT-5 high<br/>poids ajustables selon la priorité"]
+        I3 --> I1 --> I2 --> I4
+    end
+
+    %% ---------- 5. Moteur de décision ----------
+    subgraph DEC["5 - Moteur de décision"]
+        O1["Contraintes<br/>score benchmark >= seuil qualité ex. 90 % du meilleur<br/>TTFT P95 + tokens / débit P95 <= budget latence"]
+        O2["Optimisation sous contraintes<br/>candidat faisable à l'impact relatif minimal"]
+        O3["Frontière de Pareto<br/>qualité vs impact relatif, visualisation des compromis"]
+        O4["Décision de routage expliquée<br/>modèle + niveau de raisonnement + mode concis<br/>impacts, économies, alternatives"]
+        O5["Routage réseau - comme OSPF<br/>graphe ville -> région cloud -> modèle<br/>CO2 = E x intensité de la région, délai + RTT estimé<br/>plus court chemin sous contraintes + route de secours"]
+        O6["Analyse locale de l'image<br/>tuiles / patchs et tokens visuels<br/>par famille de VLM"]
+        O1 --> O2 --> O4
+        O1 --> O3
+        O2 --> O5
+    end
+
+    %% ---------- 6. Évaluation ----------
+    subgraph EVAL["6 - Évaluation vs références"]
+        E1["Référence A : toujours GPT-5 high<br/>Référence B : toujours meilleur Intelligence Index"]
+        E2["Métriques<br/>% énergie / CO2 / eau économisés,<br/>% qualité benchmark conservée, écart de latence"]
+        E3["Ablation par levier<br/>choix du modèle, + niveau de raisonnement, + concision"]
+        E4["Classifieur : accuracy, F1 par langue,<br/>temps d'inférence LR vs SVM"]
+        E1 --> E2 --> E3
+    end
+
+    %% ---------- 7. Application web ----------
+    subgraph UI["7 - Application web React + FastAPI + SQLite - parcours en 5 étapes"]
+        V1["1 Analyser - recommandation,<br/>image et lecture VLM"]
+        V2["2 Comparer - Pareto, plan carbone-eau,<br/>classement par tâche"]
+        V5["3 Localiser - carte du réseau,<br/>route choisie et route de secours"]
+        V3["4 Projeter - simulateur entreprise,<br/>gain modèle + région, budget CO2 / eau"]
+        V6["5 Conclure - bilan et plan d'action PDF"]
+        V4["Ressources - historique, résultats et méthode"]
+        V1 --> V2 --> V5 --> V3 --> V6
+    end
+
+    %% ---------- 8. Perspectives ----------
+    subgraph FUT["8 - Perspectives - hors MVP"]
+        F1["DEA croisée par tâche"]
+        F2["Programmation linéaire<br/>répartition sous budget carbone / eau"]
+        F3["Incertitude Monte Carlo + bootstrap"]
+        F4["Imputation ML des benchmarks manquants"]
+        F5["Passerelle compatible OpenAI<br/>envoi réel de la requête au modèle choisi<br/>bascule sur la route de secours"]
+        F6["Routage adaptatif - bandit contextuel<br/>délais, pannes et avis mesurés,<br/>exploration limitée aux chemins admissibles"]
+    end
+
+    %% ---------- Flux principaux ----------
+    U1 --> N1
+    U1 --> N3
+    C7 --> O1
+    C6 --> O1
+    U2 --> O1
+    U2 --> I4
+    C3 --> I1
+    C4 --> O1
+    D4 --> O1
+    D4 --> I1
+    I4 --> O2
+    I4 --> O3
+    O4 --> V1
+    O3 --> V2
+    O4 --> E1
+    E3 --> V4
+    E4 --> V4
+    U3 --> V3
+    U4 --> O5
+    U5 --> O6
+    U5 --> N3
+    D5 --> O5
+    O5 --> V5
+    O5 --> V3
+    O6 --> V1
+    O2 --> V3
+
+    %% ---------- Styles ----------
+    classDef input fill:#ede9fe,stroke:#7c3aed,color:#1e1b4b
+    classDef data fill:#e0f2fe,stroke:#0284c7,color:#082f49
+    classDef proc fill:#dcfce7,stroke:#16a34a,color:#052e16
+    classDef dec fill:#fef3c7,stroke:#d97706,color:#451a03
+    classDef out fill:#fce7f3,stroke:#db2777,color:#500724
+    classDef fut fill:#f3f4f6,stroke:#9ca3af,color:#374151,stroke-dasharray: 5 5
+    class U1,U2,U3,U4,U5 input
+    class D1,D2,D3,D4,D5,X0 data
+    class N1,N2,N3,C1,C2,C3,C4,C5,C6,C7,I1,I2,I3,I4 proc
+    class O1,O2,O3,O4,O5,O6,E1,E2,E3,E4 dec
+    class V1,V2,V3,V4,V5,V6 out
+    class F1,F2,F3,F4,F5,F6 fut

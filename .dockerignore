@@ -1,0 +1,14 @@
+**/node_modules
+frontend/dist
+**/__pycache__
+.pytest_cache
+.git
+.venv
+venv
+data/ecopilot.db
+*.db-journal
+.env
+.claude
+doc
+tests
+app.py
