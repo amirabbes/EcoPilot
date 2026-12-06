@@ -216,15 +216,22 @@ tests/                  Tests unitaires
 - Jegham, N. et al. (2025). *How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference.*
   arXiv:2505.09598. https://arxiv.org/abs/2505.09598 : formules d'énergie, de CO₂ et d'eau par requête.
 - Hoxha, Thanasi-Boçe et Khalifa (2025). *A Deployment-Aware Framework for Carbon- and Water-Efficient LLM Serving.*
-  Sustainability, 17(23), 10473. https://doi.org/10.3390/su172310473 : consigne de concision, mélange de longueurs
-  70/25/5, contrainte de latence au P95, routage géographique selon le carbone et l'eau.
+  Sustainability, 17(23), 10473. https://doi.org/10.3390/su172310473 : facteur de concision α = 0,75, mélange de
+  longueurs 70/25/5 et contrainte de latence au P95 (simulateur). L'article propose aussi un routage géographique
+  selon le carbone et l'eau, idée proche de l'étape 3 ; le routage d'EcoPilot est notre propre implémentation.
 
 **Données**
 - Dataset environnemental MindShift 3.0 (`master_environmental_dataset.csv`), fourni par GDSC ENET'Com.
 - Google Cloud, *region-carbon-info* (2024), intensité carbone du réseau par région, licence Apache 2.0 :
   https://github.com/GoogleCloudPlatform/region-carbon-info
 
-**Benchmarks de qualité utilisés par tâche**
+**Benchmarks de qualité utilisés par tâche** (scores présents dans le dataset, agrégés par Artificial Analysis :
+https://artificialanalysis.ai)
+- Artificial Analysis Intelligence Index : indice général (questions générales).
+- AIME 2025, *American Invitational Mathematics Examination* (Mathematical Association of America) : mathématiques.
+- AA-LCR, *Long Context Reasoning* (Artificial Analysis) : contexte long.
+- Barres, V. et al. (2025). *τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment.*
+  arXiv:2506.07982 (domaine Telecom) : tâches agentiques.
 - Rein, D. et al. (2023). *GPQA: A Graduate-Level Google-Proof Q&A Benchmark.* arXiv:2311.12022 (raisonnement scientifique).
 - Jain, N. et al. (2024). *LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code.*
   arXiv:2403.07974, ICLR 2025 (programmation).
@@ -239,6 +246,7 @@ tests/                  Tests unitaires
 
 **Outils et algorithmes**
 - Pedregosa, F. et al. (2011). *Scikit-learn: Machine Learning in Python.* JMLR 12, 2825–2830 (classifieur de requêtes).
-- Moy, J. (1998). *OSPF Version 2.* RFC 2328 : plus court chemin (Dijkstra), modèle du routage réseau de l'étape 3.
+- Moy, J. (1998). *OSPF Version 2.* RFC 2328 : routage par plus court chemin (Dijkstra), analogie utilisée pour
+  expliquer l'étape 3. Le graphe n'ayant que deux sauts, EcoPilot énumère tous les chemins : même optimum que Dijkstra.
 
 Voir aussi la [déclaration d'usage](DECLARATION_USAGE.md) et la [licence MIT](LICENSE).
