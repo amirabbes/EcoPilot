@@ -236,11 +236,28 @@ export interface Results {
   default_mode: string;
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, {
-    headers: { "Content-Type": "application/json" },
-    ...init,
-  });
+/** Erreurs passagères de l'hébergeur (serveur gratuit qui se réveille ou surchargé) : on réessaie. */
+const TRANSIENT = new Set([502, 503, 504]);
+const RETRY_DELAYS_MS = [1000, 2000, 3000, 5000, 8000, 10000];
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function request<T>(path: string, init?: RequestInit, retry = (init?.method ?? "GET") === "GET"): Promise<T> {
+  let res: Response | null = null;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      res = await fetch(`/api${path}`, { headers: { "Content-Type": "application/json" }, ...init });
+      if (!retry || !TRANSIENT.has(res.status) || attempt >= RETRY_DELAYS_MS.length) break;
+    } catch (e) {
+      // Réseau coupé ou serveur injoignable pendant son réveil.
+      if (!retry || attempt >= RETRY_DELAYS_MS.length) {
+        throw new Error("Serveur injoignable : vérifiez la connexion puis rechargez la page.", { cause: e });
+      }
+    }
+    await wait(RETRY_DELAYS_MS[attempt]);
+  }
+  if (TRANSIENT.has(res.status)) {
+    throw new Error("Le serveur met du temps à répondre (il se réveillait peut-être). Rechargez la page dans quelques secondes.");
+  }
   if (!res.ok) {
     let detail = `Erreur ${res.status}`;
     try {
@@ -256,26 +273,29 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 const post = <T,>(path: string, body: unknown) => request<T>(path, { method: "POST", body: JSON.stringify(body) });
+/** POST de calcul pur (sans effet de bord) : on peut le réessayer sans risque. */
+const compute = <T,>(path: string, body: unknown) =>
+  request<T>(path, { method: "POST", body: JSON.stringify(body) }, true);
 
 export const api = {
   meta: () => request<Meta>("/meta"),
   route: (body: Preferences & {
     prompt: string; has_image: boolean; task?: TaskKey | null; length?: LengthKey | null; lang?: LangKey | null;
     request_id?: number | null;
-  }) => post<RouteResponse>("/route", body),
+  }) => compute<RouteResponse>("/route", body),
   network: (body: Preferences & { task: TaskKey; length?: LengthKey | null; lang: LangKey; confidence?: number; task_probas?: Partial<Record<TaskKey, number>> | null; max_models?: number; required_tasks?: TaskKey[] }) =>
-    post<NetworkResult>("/network", body),
+    compute<NetworkResult>("/network", body),
   regions: () => request<RegionsInfo>("/regions"),
-  image: (data: string) => post<ImageInfo>("/image", { data }),
+  image: (data: string) => compute<ImageInfo>("/image", { data }),
   models: (body: Preferences & { task: TaskKey; length?: LengthKey | null; lang: LangKey }) =>
-    post<RouteResult>("/models", body),
+    compute<RouteResult>("/models", body),
   feedback: (id: number, body: { useful?: boolean; correct_task?: TaskKey }) =>
     post<HistoryItem>(`/requests/${id}/feedback`, body),
   history: (limit = 100) => request<HistoryItem[]>(`/history?limit=${limit}`),
   clearHistory: () => request<{ deleted: boolean }>("/history", { method: "DELETE" }),
   stats: () => request<Stats>("/stats"),
   retrain: () => post<{ base_prompts: number; feedback_prompts: number }>("/retrain", {}),
-  simulate: (body: SimulationParams) => post<SimulationResult>("/simulate", body),
+  simulate: (body: SimulationParams) => compute<SimulationResult>("/simulate", body),
   scenarios: () => request<Scenario[]>("/scenarios"),
   saveScenario: (name: string, params: SimulationParams) => post<Scenario>("/scenarios", { name, params }),
   deleteScenario: (id: number) => request<{ deleted: number }>(`/scenarios/${id}`, { method: "DELETE" }),

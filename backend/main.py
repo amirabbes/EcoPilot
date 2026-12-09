@@ -297,16 +297,35 @@ def image(req: ImageRequest):
         raise HTTPException(422, str(exc)) from exc
 
 
+_NETWORK_CACHE: dict[str, dict] = {}
+_NETWORK_CACHE_MAX = 256
+_NETWORK_LOCK = threading.Lock()
+
+
 @app.post("/api/network")
 def network(req: NetworkRequest):
-    """Routage réseau : meilleur couple (modèle, région cloud) depuis la ville de l'utilisateur."""
+    """Routage réseau : meilleur couple (modèle, région cloud) depuis la ville de l'utilisateur.
+
+    Le résultat ne dépend que de la requête et du catalogue figé : on le garde en mémoire pour
+    répondre immédiatement aux requêtes répétées (réessais du client, changements d'onglet).
+    """
+    key = req.model_dump_json()
+    with _NETWORK_LOCK:
+        cached = _NETWORK_CACHE.get(key)
+    if cached is not None:
+        return cached
     try:
-        return route_network(load_catalog(), req.task, origin=req.origin, zone=req.zone, max_models=req.max_models,
+        result = route_network(load_catalog(), req.task, origin=req.origin, zone=req.zone, max_models=req.max_models,
                              length=req.length, lang=req.lang, confidence=req.confidence, task_probas=req.task_probas,
                              mode=req.mode, priority=req.priority, latency_budget_s=req.latency_budget_s,
                              concise=req.concise, required_tasks=req.required_tasks)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+    with _NETWORK_LOCK:
+        if len(_NETWORK_CACHE) >= _NETWORK_CACHE_MAX:
+            _NETWORK_CACHE.pop(next(iter(_NETWORK_CACHE)))
+        _NETWORK_CACHE[key] = result
+    return result
 
 
 @app.get("/api/regions")

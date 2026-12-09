@@ -43,6 +43,7 @@ export default function NetworkPage() {
   const [info, setInfo] = useState<RegionsInfo | null>(null);
   const [data, setData] = useState<NetworkResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const query = useDebounced({ task, length, lang, prefs }, 200);
 
   useEffect(() => { api.regions().then(setInfo).catch(() => undefined); }, []);
@@ -53,7 +54,7 @@ export default function NetworkPage() {
       .then((r) => alive && setData(r))
       .catch((e: Error) => alive && setError(e.message));
     return () => { alive = false; };
-  }, [query]);
+  }, [query, attempt]);
 
   useEffect(() => {
     const b = data?.best;
@@ -109,8 +110,13 @@ export default function NetworkPage() {
       </div>
       <PreferencesBar />
 
-      {error && <Callout tone="critical">{error}</Callout>}
-      {!data ? (
+      {error && (
+        <Callout tone="critical">
+          {error}{" "}
+          <button type="button" className="btn btn-sm" onClick={() => setAttempt((n) => n + 1)}>Réessayer</button>
+        </Callout>
+      )}
+      {!data && !error ? (
         <><Skeleton height={200} /><Skeleton height={420} /></>
       ) : !best ? (
         <Callout tone="critical">Aucune route ne respecte toutes les contraintes : élargissez la zone autorisée, le délai maximal ou le mode de qualité.</Callout>
